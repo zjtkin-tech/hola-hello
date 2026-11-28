@@ -1,723 +1,621 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f2">
-  <title>¡Hola, Hello! — учи языки</title>
-  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
-
-  <style>
-    :root {
-      --bg: #f7f7f2;
-      --ink: #1c2530;
-      --muted: #718096;
-      --purple: #7857ff;
-      --green: #21845f;
-      --red: #c74e4e;
-      --card: #ffffff;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-
-    main {
-      width: min(100%, 540px);
-      min-height: 100vh;
-      margin: auto;
-      padding: 20px 18px 40px;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand { font-size: 20px; font-weight: 850; }
-    .brand span { color: var(--purple); }
-
-    .badge {
-      border-radius: 999px;
-      padding: 7px 11px;
-      background: #eee9ff;
-      color: var(--purple);
-      font-size: 13px;
-      font-weight: 750;
-    }
-
-    .intro { margin: 30px 0 22px; }
-
-    .eyebrow {
-      color: var(--purple);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 6px 0;
-      font-size: 31px;
-      line-height: 1.1;
-    }
-
-    h2 { margin: 24px 0 12px; font-size: 20px; }
-    .muted { color: var(--muted); }
-
-    .card {
-      padding: 20px;
-      border: 1px solid #ebeaf0;
-      border-radius: 22px;
-      background: var(--card);
-      box-shadow: 0 8px 24px #22223308;
-    }
-
-    .language-choice { display: grid; gap: 12px; }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .language-button,
-    .option,
-    .primary,
-    .secondary {
-      width: 100%;
-      border-radius: 15px;
-      padding: 14px 16px;
-      text-align: left;
-    }
-
-    .language-button,
-    .option {
-      border: 1px solid #e7e7ed;
-      background: #fff;
-      color: var(--ink);
-    }
-
-    .language-button { font-weight: 750; }
-    .language-button:hover,
-    .option:hover:not(:disabled) { border-color: var(--purple); }
-
-    .primary {
-      margin-top: 14px;
-      border: 0;
-      background: var(--purple);
-      color: white;
-      text-align: center;
-      font-weight: 800;
-    }
-
-    .secondary {
-      margin-top: 10px;
-      border: 1px solid #e7e7ed;
-      background: white;
-      color: var(--ink);
-      text-align: center;
-      font-weight: 750;
-    }
-
-    .progress-track {
-      height: 8px;
-      margin: 16px 0;
-      overflow: hidden;
-      border-radius: 99px;
-      background: #e9e8e2;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: inherit;
-      background: var(--purple);
-      transition: width .2s;
-    }
-
-    .question {
-      margin: 8px 0 15px;
-      font-size: 21px;
-      font-weight: 800;
-    }
-
-    .options { display: grid; gap: 9px; }
-    .option:disabled { cursor: default; opacity: 1; }
-    .option.correct { border-color: var(--green); background: #eaf8f1; }
-    .option.wrong { border-color: var(--red); background: #fff0f0; }
-
-    .feedback {
-      min-height: 24px;
-      margin: 12px 0 0;
-      font-weight: 750;
-    }
-
-    .task {
-      margin-top: 12px;
-      padding: 16px;
-      border: 1px solid #ebeaf0;
-      border-radius: 18px;
-      background: white;
-    }
-
-    .task h3 { margin: 0 0 10px; font-size: 16px; }
-    .task .option { padding: 11px 12px; }
-
-    .note {
-      margin-top: 20px;
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7f2">
+<title>¡Hola, Hello! — учи языки</title>
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+<style>
+:root{
+  --bg:#f7f7f2;--ink:#1c2530;--muted:#718096;--purple:#7857ff;
+  --green:#21845f;--red:#c74e4e;--card:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(100%,540px);min-height:100vh;margin:auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:19px;font-weight:850}
+.brand span{color:var(--purple)}
+.badge{border-radius:999px;padding:6px 10px;background:#eee9ff;color:var(--purple);font-size:12px;font-weight:750;white-space:nowrap}
+.ghost{border:0;background:transparent;color:var(--muted);font:inherit;font-size:15px;padding:4px 2px}
+.intro{margin:26px 0 18px}
+.eyebrow{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+h1{margin:6px 0;font-size:28px;line-height:1.12}
+h2{margin:22px 0 10px;font-size:19px}
+.muted{color:var(--muted)}
+.card{padding:18px;border:1px solid #ebeaf0;border-radius:22px;background:var(--card);box-shadow:0 8px 24px #22223308}
+.language-choice{display:grid;gap:10px}
+button{font:inherit;cursor:pointer}
+.language-button,.option,.primary,.secondary{width:100%;border-radius:15px;padding:13px 15px;text-align:left}
+.language-button,.option{border:1px solid #e7e7ed;background:#fff;color:var(--ink)}
+.language-button{font-weight:750}
+.options{display:grid;gap:8px;margin-top:10px}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{border-color:var(--green);background:#eaf8f1}
+.option.wrong{border-color:var(--red);background:#fff0f0}
+.primary{margin-top:12px;border:0;background:var(--purple);color:#fff;text-align:center;font-weight:800}
+.secondary{margin-top:10px;border:1px solid #e7e7ed;background:#fff;color:var(--ink);text-align:center;font-weight:750}
+.progress-track{height:8px;margin:12px 0;overflow:hidden;border-radius:99px;background:#e9e8e2}
+.progress-fill{height:100%;border-radius:inherit;background:var(--purple);transition:width .2s}
+.question{margin:8px 0 0;font-size:20px;font-weight:800}
+.feedback{min-height:20px;margin:10px 0 0;font-weight:750;font-size:14px}
+.task{margin-top:12px;padding:16px;border:1px solid #ebeaf0;border-radius:18px;background:#fff}
+.task h3{margin:0;font-size:15px;line-height:1.35}
+.speak{margin-top:8px;border:0;border-radius:10px;padding:7px 11px;background:#f0edff;color:var(--purple);font-size:13px;font-weight:750}
+.word-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.word-list li{display:flex;align-items:center;gap:8px;font-size:15px}
+.day-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.day-card{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 4px;border:1px solid #e7e7ed;border-radius:14px;background:#fff;color:var(--ink)}
+.day-card.done{border-color:#bfe8d5;background:#eaf8f1}
+.day-number{font-weight:850;font-size:15px}
+.day-meta{font-size:10px;color:var(--muted)}
+.note{margin-top:22px;color:var(--muted);font-size:12px;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1c2530;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9}
+</style>
 </head>
 
 <body>
 <main>
   <header>
+    <button id="backButton" class="ghost" hidden>← Назад</button>
     <div class="brand">¡Hola, <span>Hello!</span></div>
-    <div id="headerBadge" class="badge">Начнём с уровня</div>
+    <div id="headerBadge" class="badge">старт</div>
   </header>
 
   <div id="app"></div>
 
-  <p class="note">Уровень определяется предварительно по короткому тесту.</p>
+  <p class="note">Объём: 30 дней по 10 заданий на каждый язык. Озвучка зависит от поддержки речи на устройстве.</p>
 </main>
 
 <script>
-  const tests = {
-    en: [
-      {
-        q: "Как переводится “Good morning”?",
-        a: ["Доброе утро", "Спокойной ночи", "До свидания"],
-        correct: 0
-      },
-      {
-        q: "Выбери правильное: “She ___ a student.”",
-        a: ["am", "is", "are"],
-        correct: 1
-      },
-      {
-        q: "Как сказать «Я живу здесь два года»?",
-        a: [
-          "I live here two years.",
-          "I have lived here for two years.",
-          "I am live here two years."
-        ],
-        correct: 1
-      },
-      {
-        q: "Выбери правильное: “If I ___ more time, I would travel.”",
-        a: ["have", "had", "will have"],
-        correct: 1
-      },
-      {
-        q: "Что означает “although”?",
-        a: ["потому что", "хотя", "поэтому"],
-        correct: 1
-      }
-    ],
+const LANGUAGES = {
+  en: { label: "English", flag: "🇬🇧", voice: "en-US" },
+  es: { label: "Español", flag: "🇪🇸", voice: "es-ES" }
+};
 
-    es: [
-      {
-        q: "Как переводится “Gracias”?",
-        a: ["Пожалуйста", "Спасибо", "Привет"],
-        correct: 1
-      },
-      {
-        q: "Выбери правильное: “Ella ___ estudiante.”",
-        a: ["soy", "eres", "es"],
-        correct: 2
-      },
-      {
-        q: "Как сказать «Я живу здесь два года»?",
-        a: [
-          "Vivo aquí desde hace dos años.",
-          "Vivo aquí dos años.",
-          "Estoy vivir aquí dos años."
-        ],
-        correct: 0
-      },
-      {
-        q: "Выбери правильное: “Si ___ más tiempo, viajaría.”",
-        a: ["tengo", "tuviera", "tendré"],
-        correct: 1
-      },
-      {
-        q: "Что означает “aunque”?",
-        a: ["потому что", "хотя", "вместо"],
-        correct: 1
-      }
-    ]
+/* 30 дней × 4 слова = 120 слов на язык */
+const WORDS = {
+  en: [
+    [["Hello","Привет"],["Goodbye","Пока"],["Yes","Да"],["No","Нет"]],
+    [["Please","Пожалуйста"],["Thank you","Спасибо"],["Sorry","Извините"],["Excuse me","Простите"]],
+    [["Mother","Мама"],["Father","Папа"],["Sister","Сестра"],["Brother","Брат"]],
+    [["Water","Вода"],["Bread","Хлеб"],["Tea","Чай"],["Coffee","Кофе"]],
+    [["One","Один"],["Two","Два"],["Three","Три"],["Ten","Десять"]],
+    [["Red","Красный"],["Blue","Синий"],["Green","Зелёный"],["Black","Чёрный"]],
+    [["Day","День"],["Night","Ночь"],["Morning","Утро"],["Evening","Вечер"]],
+    [["House","Дом"],["Room","Комната"],["Door","Дверь"],["Window","Окно"]],
+    [["To eat","Есть"],["To drink","Пить"],["To sleep","Спать"],["To walk","Гулять"]],
+    [["City","Город"],["Street","Улица"],["Shop","Магазин"],["School","Школа"]],
+    [["Friend","Друг"],["Family","Семья"],["Child","Ребёнок"],["People","Люди"]],
+    [["Hot","Горячий"],["Cold","Холодный"],["Big","Большой"],["Small","Маленький"]],
+    [["To go","Идти"],["To come","Приходить"],["To see","Видеть"],["To know","Знать"]],
+    [["Money","Деньги"],["Price","Цена"],["Cheap","Дешёвый"],["Expensive","Дорогой"]],
+    [["Week","Неделя"],["Month","Месяц"],["Year","Год"],["Hour","Час"]],
+    [["Work","Работа"],["To work","Работать"],["Rest","Отдых"],["To rest","Отдыхать"]],
+    [["Book","Книга"],["Letter","Письмо"],["Word","Слово"],["Question","Вопрос"]],
+    [["To ask","Спрашивать"],["To answer","Отвечать"],["To speak","Говорить"],["To listen","Слушать"]],
+    [["Head","Голова"],["Hand","Рука"],["Eye","Глаз"],["Heart","Сердце"]],
+    [["Sun","Солнце"],["Rain","Дождь"],["Snow","Снег"],["Wind","Ветер"]],
+    [["Always","Всегда"],["Never","Никогда"],["Often","Часто"],["Sometimes","Иногда"]],
+    [["Easy","Лёгкий"],["Difficult","Сложный"],["Fast","Быстрый"],["Slow","Медленный"]],
+    [["To buy","Покупать"],["To sell","Продавать"],["To pay","Платить"],["To order","Заказывать"]],
+    [["Train","Поезд"],["Bus","Автобус"],["Car","Машина"],["Plane","Самолёт"]],
+    [["Left","Левый"],["Right","Правый"],["Near","Близко"],["Far","Далеко"]],
+    [["To help","Помогать"],["To try","Пробовать"],["To learn","Учить"],["To remember","Помнить"]],
+    [["Happy","Счастливый"],["Sad","Грустный"],["Tired","Уставший"],["Hungry","Голодный"]],
+    [["To open","Открывать"],["To close","Закрывать"],["To start","Начинать"],["To finish","Заканчивать"]],
+    [["Because","Потому что"],["But","Но"],["Also","Также"],["Maybe","Может быть"]],
+    [["Tomorrow","Завтра"],["Today","Сегодня"],["Yesterday","Вчера"],["Now","Сейчас"]]
+  ],
+  es: [
+    [["Hola","Привет"],["Adiós","Пока"],["Sí","Да"],["No","Нет"]],
+    [["Por favor","Пожалуйста"],["Gracias","Спасибо"],["Perdón","Извините"],["Lo siento","Мне жаль"]],
+    [["Madre","Мама"],["Padre","Папа"],["Hermana","Сестра"],["Hermano","Брат"]],
+    [["Agua","Вода"],["Pan","Хлеб"],["Té","Чай"],["Café","Кофе"]],
+    [["Uno","Один"],["Dos","Два"],["Tres","Три"],["Diez","Десять"]],
+    [["Rojo","Красный"],["Azul","Синий"],["Verde","Зелёный"],["Negro","Чёрный"]],
+    [["Día","День"],["Noche","Ночь"],["Mañana","Утро"],["Tarde","Вечер"]],
+    [["Casa","Дом"],["Habitación","Комната"],["Puerta","Дверь"],["Ventana","Окно"]],
+    [["Comer","Есть"],["Beber","Пить"],["Dormir","Спать"],["Caminar","Гулять"]],
+    [["Ciudad","Город"],["Calle","Улица"],["Tienda","Магазин"],["Escuela","Школа"]],
+    [["Amigo","Друг"],["Familia","Семья"],["Niño","Ребёнок"],["Gente","Люди"]],
+    [["Caliente","Горячий"],["Frío","Холодный"],["Grande","Большой"],["Pequeño","Маленький"]],
+    [["Ir","Идти"],["Venir","Приходить"],["Ver","Видеть"],["Saber","Знать"]],
+    [["Dinero","Деньги"],["Precio","Цена"],["Barato","Дешёвый"],["Caro","Дорогой"]],
+    [["Semana","Неделя"],["Mes","Месяц"],["Año","Год"],["Hora","Час"]],
+    [["Trabajo","Работа"],["Trabajar","Работать"],["Descanso","Отдых"],["Descansar","Отдыхать"]],
+    [["Libro","Книга"],["Carta","Письмо"],["Palabra","Слово"],["Pregunta","Вопрос"]],
+    [["Preguntar","Спрашивать"],["Responder","Отвечать"],["Hablar","Говорить"],["Escuchar","Слушать"]],
+    [["Cabeza","Голова"],["Mano","Рука"],["Ojo","Глаз"],["Corazón","Сердце"]],
+    [["Sol","Солнце"],["Lluvia","Дождь"],["Nieve","Снег"],["Viento","Ветер"]],
+    [["Siempre","Всегда"],["Nunca","Никогда"],["A menudo","Часто"],["A veces","Иногда"]],
+    [["Fácil","Лёгкий"],["Difícil","Сложный"],["Rápido","Быстрый"],["Lento","Медленный"]],
+    [["Comprar","Покупать"],["Vender","Продавать"],["Pagar","Платить"],["Pedir","Заказывать"]],
+    [["Tren","Поезд"],["Autobús","Автобус"],["Coche","Машина"],["Avión","Самолёт"]],
+    [["Izquierda","Левый"],["Derecha","Правый"],["Cerca","Близко"],["Lejos","Далеко"]],
+    [["Ayudar","Помогать"],["Intentar","Пробовать"],["Aprender","Учить"],["Recordar","Помнить"]],
+    [["Feliz","Счастливый"],["Triste","Грустный"],["Cansado","Уставший"],["Hambriento","Голодный"]],
+    [["Abrir","Открывать"],["Cerrar","Закрывать"],["Empezar","Начинать"],["Terminar","Заканчивать"]],
+    [["Porque","Потому что"],["Pero","Но"],["También","Также"],["Quizá","Может быть"]],
+    [["Hoy","Сегодня"],["Ayer","Вчера"],["Ahora","Сейчас"],["Luego","Потом"]]
+  ]
+};
+
+const TESTS = {
+  en: [
+    { q: "Как переводится “Good morning”?", a: ["Доброе утро", "Спокойной ночи", "До свидания"], correct: 0 },
+    { q: "Выбери правильное: “She ___ a student.”", a: ["am", "is", "are"], correct: 1 },
+    { q: "Как сказать «Я живу здесь два года»?", a: ["I live here two years.", "I have lived here for two years.", "I am live here two years."], correct: 1 },
+    { q: "Выбери правильное: “If I ___ more time, I would travel.”", a: ["have", "had", "will have"], correct: 1 },
+    { q: "Что означает “although”?", a: ["потому что", "хотя", "поэтому"], correct: 1 }
+  ],
+  es: [
+    { q: "Как переводится “Gracias”?", a: ["Пожалуйста", "Спасибо", "Привет"], correct: 1 },
+    { q: "Выбери правильное: “Ella ___ estudiante.”", a: ["soy", "eres", "es"], correct: 2 },
+    { q: "Как сказать «Я живу здесь два года»?", a: ["Vivo aquí desde hace dos años.", "Vivo aquí dos años.", "Estoy vivir aquí dos años."], correct: 0 },
+    { q: "Выбери правильное: “Si ___ más tiempo, viajaría.”", a: ["tengo", "tuviera", "tendré"], correct: 1 },
+    { q: "Что означает “aunque”?", a: ["потому что", "хотя", "вместо"], correct: 1 }
+  ]
+};
+
+const app = document.getElementById("app");
+const headerBadge = document.getElementById("headerBadge");
+const backButton = document.getElementById("backButton");
+
+const state = {
+  language: "",
+  screen: "start",
+  level: "",
+  testIndex: 0,
+  testScore: 0,
+  day: 0,
+  dayWords: [],
+  tasks: [],
+  answers: []
+};
+
+/* ---------- генерация заданий ---------- */
+
+function hashString(text) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function makeRng(seed) {
+  let s = seed || 1;
+  return function () {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
   };
+}
 
-  const exercises = {
-    en: {
-      A1: [
-        {
-          q: "Выбери перевод: “I am hungry.”",
-          a: ["Я голоден / голодна.", "Я счастлив(а).", "Я устал(а)."],
-          c: 0
-        },
-        {
-          q: "Вставь слово: “He ___ my brother.”",
-          a: ["am", "is", "are"],
-          c: 1
-        },
-        {
-          q: "Как будет «кошка»?",
-          a: ["dog", "cat", "bird"],
-          c: 1
-        },
-        {
-          q: "Выбери правильный вариант: “They ___ at home.”",
-          a: ["is", "am", "are"],
-          c: 2
-        },
-        {
-          q: "Как сказать «Мне нравится музыка»?",
-          a: ["I like music.", "I likes music.", "I liking music."],
-          c: 0
-        },
-        {
-          q: "Выбери перевод: “Where is the station?”",
-          a: ["Где станция?", "Который час?", "Как тебя зовут?"],
-          c: 0
-        }
-      ],
+function shuffled(list, rng) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const temp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = temp;
+  }
+  return copy;
+}
 
-      A2: [
-        {
-          q: "Вчера мы смотрели фильм: “Yesterday we ___ a film.”",
-          a: ["watch", "watched", "watching"],
-          c: 1
-        },
-        {
-          q: "Выбери правильное: “She ___ to work every day.”",
-          a: ["go", "goes", "going"],
-          c: 1
-        },
-        {
-          q: "Как сказать «Я уже сделал(а) домашнее задание»?",
-          a: [
-            "I have already done my homework.",
-            "I already do my homework.",
-            "I has already done my homework."
-          ],
-          c: 0
-        },
-        {
-          q: "Вставь слово: “There ___ two chairs in the room.”",
-          a: ["is", "are", "was"],
-          c: 1
-        },
-        {
-          q: "Выбери правильное: “This book is ___ than that one.”",
-          a: ["interesting", "more interesting", "most interesting"],
-          c: 1
-        },
-        {
-          q: "Как сказать «Мы собираемся навестить друзей»?",
-          a: [
-            "We are going to visit our friends.",
-            "We going visit our friends.",
-            "We are visit our friends."
-          ],
-          c: 0
-        }
-      ],
-
-      B1: [
-        {
-          q: "Выбери правильное: “If I had known, I ___ you.”",
-          a: ["would call", "would have called", "will call"],
-          c: 1
-        },
-        {
-          q: "Вставь фразовый глагол: “The meeting was ___ because of the weather.”",
-          a: ["put off", "put on", "put up"],
-          c: 0
-        },
-        {
-          q: "Выбери правильное: “She has worked here ___ 2022.”",
-          a: ["for", "since", "during"],
-          c: 1
-        },
-        {
-          q: "Как правильно закончить: “I’m looking forward ___ you.”",
-          a: ["to see", "to seeing", "see"],
-          c: 1
-        },
-        {
-          q: "Выбери связку: “It was raining. ___, we went for a walk.”",
-          a: ["However", "Because", "Unless"],
-          c: 0
-        },
-        {
-          q: "Выбери правильный пассивный залог: “The letters ___ yesterday.”",
-          a: ["were sent", "sent", "are send"],
-          c: 0
-        }
-      ]
-    },
-
-    es: {
-      A1: [
-        {
-          q: "Выбери перевод: “Estoy cansado.”",
-          a: ["Я устал(а).", "Я счастлив(а).", "Я голоден / голодна."],
-          c: 0
-        },
-        {
-          q: "Вставь слово: “Ella ___ mi hermana.”",
-          a: ["soy", "eres", "es"],
-          c: 2
-        },
-        {
-          q: "Как будет «собака»?",
-          a: ["gato", "perro", "pájaro"],
-          c: 1
-        },
-        {
-          q: "Выбери правильное: “Nosotros ___ estudiantes.”",
-          a: ["somos", "son", "soy"],
-          c: 0
-        },
-        {
-          q: "Как сказать «Мне нравится музыка»?",
-          a: ["Me gusta la música.", "Me gustan la música.", "Yo gusta música."],
-          c: 0
-        },
-        {
-          q: "Что означает “¿Dónde está la estación?”",
-          a: ["Где станция?", "Который час?", "Как тебя зовут?"],
-          c: 0
-        }
-      ],
-
-      A2: [
-        {
-          q: "Вчера мы смотрели фильм: “Ayer ___ una película.”",
-          a: ["veo", "vi", "viendo"],
-          c: 1
-        },
-        {
-          q: "Выбери правильное: “Ella ___ al trabajo todos los días.”",
-          a: ["voy", "va", "van"],
-          c: 1
-        },
-        {
-          q: "Как сказать «Я уже сделал(а) домашнее задание»?",
-          a: ["Ya hice la tarea.", "Ya hago la tarea ayer.", "Ya haciendo la tarea."],
-          c: 0
-        },
-        {
-          q: "Вставь слово: “Hay ___ libros en la mesa.”",
-          a: ["una", "unos", "un"],
-          c: 1
-        },
-        {
-          q: "Выбери правильное: “Mi casa es ___ que la tuya.”",
-          a: ["más grande", "muy grande", "la grande"],
-          c: 0
-        },
-        {
-          q: "Как сказать «Мы собираемся навестить друзей»?",
-          a: [
-            "Vamos a visitar a nuestros amigos.",
-            "Somos visitar nuestros amigos.",
-            "Vamos visitar a nuestros amigos ayer."
-          ],
-          c: 0
-        }
-      ],
-
-      B1: [
-        {
-          q: "Выбери правильное: “Si lo hubiera sabido, te ___.”",
-          a: ["llamaría", "habría llamado", "llamo"],
-          c: 1
-        },
-        {
-          q: "Что означает “sin embargo”?",
-          a: ["например", "однако", "сначала"],
-          c: 1
-        },
-        {
-          q: "Выбери правильное: “Vivo aquí ___ hace tres años.”",
-          a: ["desde", "por", "en"],
-          c: 0
-        },
-        {
-          q: "Вставь форму: “Espero que tú ___ pronto.”",
-          a: ["vienes", "vengas", "viniste"],
-          c: 1
-        },
-        {
-          q: "Выбери связку: “Estaba cansado; ___, terminó el trabajo.”",
-          a: ["sin embargo", "porque", "aunque"],
-          c: 0
-        },
-        {
-          q: "Выбери правильную форму: “La novela ___ por una autora famosa.”",
-          a: ["fue escrita", "escribió", "ha escribir"],
-          c: 0
-        }
-      ]
+function optionsFor(correct, pool, rng) {
+  const seen = new Set([correct]);
+  const distractors = [];
+  for (const item of shuffled(pool, rng)) {
+    if (distractors.length === 2) break;
+    if (!seen.has(item)) {
+      seen.add(item);
+      distractors.push(item);
     }
-  };
-
-  const app = document.getElementById("app");
-  const headerBadge = document.getElementById("headerBadge");
-
-  let language = "";
-  let questionIndex = 0;
-  let score = 0;
-  let level = "";
-
-  function renderStart() {
-    language = "";
-    questionIndex = 0;
-    score = 0;
-    headerBadge.textContent = "Начнём с уровня";
-
-    app.innerHTML = `
-      <section class="intro">
-        <div class="eyebrow">СНАЧАЛА — КОРОТКАЯ ПРОВЕРКА</div>
-        <h1>Подберём задания<br>по твоему уровню.</h1>
-        <p class="muted">
-          Выбери язык и ответь на пять вопросов.
-          Затем мы предложим задания подходящей сложности.
-        </p>
-      </section>
-
-      <div class="language-choice">
-        <button class="language-button" data-language="en">
-          🇬🇧 Проверить английский
-        </button>
-        <button class="language-button" data-language="es">
-          🇪🇸 Проверить испанский
-        </button>
-      </div>`;
   }
+  while (distractors.length < 2) distractors.push("—");
+  const options = shuffled([correct, distractors[0], distractors[1]], rng);
+  return { options: options, correct: options.indexOf(correct) };
+}
 
-  function startTest(selectedLanguage) {
-    language = selectedLanguage;
-    questionIndex = 0;
-    score = 0;
-    renderTest();
-  }
+function buildDayTasks(lang, day) {
+  const bank = WORDS[lang];
+  const today = bank[day - 1];
+  const all = bank.flat();
+  const earlier = bank.slice(0, day - 1).flat();
+  const rng = makeRng(hashString(lang + "|" + day));
+  const tasks = [];
+  const ruPool = all.map(pair => pair[1]);
+  const wordPool = all.map(pair => pair[0]);
 
-  function renderTest() {
-    const test = tests[language];
-    const item = test[questionIndex];
-    const progress = (questionIndex / test.length) * 100;
-
-    headerBadge.textContent =
-      language === "en" ? "🇬🇧 English" : "🇪🇸 Español";
-
-    app.innerHTML = `
-      <section class="intro">
-        <div class="eyebrow">
-          ПРОВЕРКА УРОВНЯ · ВОПРОС ${questionIndex + 1} ИЗ ${test.length}
-        </div>
-        <h1>Выбери ответ</h1>
-      </section>
-
-      <section class="card">
-        <div class="progress-track">
-          <div class="progress-fill" style="width:${progress}%"></div>
-        </div>
-
-        <div class="question">${item.q}</div>
-
-        <div class="options">
-          ${item.a.map((answer, index) => `
-            <button class="option" data-test-choice="${index}">
-              ${answer}
-            </button>
-          `).join("")}
-        </div>
-
-        <p id="testFeedback" class="feedback" aria-live="polite"></p>
-
-        <button id="nextQuestion" class="primary" hidden>
-          Дальше
-        </button>
-
-        <button class="secondary" id="changeLanguage">
-          Выбрать другой язык
-        </button>
-      </section>`;
-  }
-
-  function answerTest(choice) {
-    const item = tests[language][questionIndex];
-    const buttons = app.querySelectorAll("[data-test-choice]");
-    buttons.forEach(button => button.disabled = true);
-
-    const feedback = document.getElementById("testFeedback");
-
-    if (choice === item.correct) {
-      score++;
-      buttons[choice].classList.add("correct");
-      feedback.textContent = "Верно!";
-      feedback.style.color = "var(--green)";
-    } else {
-      buttons[choice].classList.add("wrong");
-      buttons[item.correct].classList.add("correct");
-      feedback.textContent = "Ничего страшного — продолжаем.";
-      feedback.style.color = "var(--muted)";
-    }
-
-    document.getElementById("nextQuestion").hidden = false;
-  }
-
-  function goToNextQuestion() {
-    questionIndex++;
-
-    if (questionIndex < tests[language].length) {
-      renderTest();
-      return;
-    }
-
-    if (score <= 1) {
-      level = "A1";
-    } else if (score <= 3) {
-      level = "A2";
-    } else {
-      level = "B1";
-    }
-
-    renderResult();
-  }
-
-  function renderResult() {
-    const levelNames = {
-      A1: "Начальный",
-      A2: "Базовый",
-      B1: "Уверенный базовый"
-    };
-
-    const languageName = language === "en" ? "🇬🇧 English" : "🇪🇸 Español";
-    const tasks = exercises[language][level];
-
-    headerBadge.textContent = `${languageName} · ${level}`;
-
-    app.innerHTML = `
-      <section class="intro">
-        <div class="eyebrow">ПРОВЕРКА ЗАВЕРШЕНА</div>
-        <h1>Твой уровень — ${level}</h1>
-        <p class="muted">
-          ${levelNames[level]} · правильных ответов: ${score} из 5.
-          Это предварительная оценка.
-        </p>
-      </section>
-
-      <h2>Задания для тебя</h2>
-      <p class="muted">
-        Для уровня ${level} подготовлено ${tasks.length} заданий.
-        Выбери ответ — результат появится сразу.
-      </p>
-
-      <div id="taskList"></div>
-
-      <button class="secondary" id="restartTest">
-        Пройти проверку заново
-      </button>`;
-
-    const taskList = document.getElementById("taskList");
-
-    tasks.forEach((task, taskIndex) => {
-      const section = document.createElement("section");
-      section.className = "task";
-
-      section.innerHTML = `
-        <h3>Задание ${taskIndex + 1}: ${task.q}</h3>
-        <div class="options">
-          ${task.a.map((answer, choiceIndex) => `
-            <button
-              class="option"
-              data-task="${taskIndex}"
-              data-choice="${choiceIndex}">
-              ${answer}
-            </button>
-          `).join("")}
-        </div>
-        <p class="feedback" id="taskFeedback${taskIndex}" aria-live="polite"></p>`;
-
-      taskList.appendChild(section);
+  today.forEach(pair => {
+    const built = optionsFor(pair[1], ruPool, rng);
+    tasks.push({
+      prompt: "Как переводится «" + pair[0] + "»?",
+      speak: pair[0],
+      options: built.options,
+      correct: built.correct
     });
-  }
-
-  function answerTask(taskIndex, choice) {
-    const task = exercises[language][level][taskIndex];
-    const buttons = app.querySelectorAll(`[data-task="${taskIndex}"]`);
-    buttons.forEach(button => button.disabled = true);
-
-    const feedback = document.getElementById(`taskFeedback${taskIndex}`);
-
-    if (choice === task.c) {
-      buttons[choice].classList.add("correct");
-      feedback.textContent = "Правильно! Отличная работа 🎉";
-      feedback.style.color = "var(--green)";
-    } else {
-      buttons[choice].classList.add("wrong");
-      buttons[task.c].classList.add("correct");
-      feedback.textContent = "Посмотри на правильный вариант и попробуй запомнить.";
-      feedback.style.color = "var(--muted)";
-    }
-  }
-
-  app.addEventListener("click", event => {
-    const languageButton = event.target.closest("[data-language]");
-    if (languageButton) {
-      startTest(languageButton.dataset.language);
-      return;
-    }
-
-    const testButton = event.target.closest("[data-test-choice]");
-    if (testButton && !testButton.disabled) {
-      answerTest(Number(testButton.dataset.testChoice));
-      return;
-    }
-
-    if (event.target.closest("#nextQuestion")) {
-      goToNextQuestion();
-      return;
-    }
-
-    if (event.target.closest("#changeLanguage")) {
-      renderStart();
-      return;
-    }
-
-    const taskButton = event.target.closest("[data-task][data-choice]");
-    if (taskButton && !taskButton.disabled) {
-      answerTask(
-        Number(taskButton.dataset.task),
-        Number(taskButton.dataset.choice)
-      );
-      return;
-    }
-
-    if (event.target.closest("#restartTest")) {
-      renderStart();
-    }
   });
 
-  if (window.Telegram && window.Telegram.WebApp) {
-    window.Telegram.WebApp.ready();
-    window.Telegram.WebApp.expand();
+  today.forEach(pair => {
+    const built = optionsFor(pair[0], wordPool, rng);
+    tasks.push({
+      prompt: "Как сказать «" + pair[1] + "»?",
+      speak: pair[0],
+      options: built.options,
+      correct: built.correct
+    });
+  });
+
+  const listenWord = today[Math.floor(rng() * today.length)];
+  const listenBuilt = optionsFor(listenWord[1], ruPool, rng);
+  tasks.push({
+    prompt: "Прослушай слово и выбери перевод",
+    speak: listenWord[0],
+    options: listenBuilt.options,
+    correct: listenBuilt.correct
+  });
+
+  const reviewPool = earlier.length ? earlier : today;
+  const reviewWord = reviewPool[Math.floor(rng() * reviewPool.length)];
+  const reviewBuilt = optionsFor(reviewWord[1], ruPool, rng);
+  tasks.push({
+    prompt: "Повторение: как переводится «" + reviewWord[0] + "»?",
+    speak: reviewWord[0],
+    options: reviewBuilt.options,
+    correct: reviewBuilt.correct
+  });
+
+  return tasks;
+}
+
+/* ---------- озвучка ---------- */
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    toast("Озвучка не поддерживается на этом устройстве");
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = LANGUAGES[state.language].voice;
+    utterance.rate = 0.9;
+    const prefix = LANGUAGES[state.language].voice.slice(0, 2).toLowerCase();
+    const voices = window.speechSynthesis.getVoices();
+    const match = voices.find(voice =>
+      (voice.lang || "").toLowerCase().replace("_", "-").startsWith(prefix)
+    );
+    if (match) utterance.voice = match;
+    window.speechSynthesis.speak(utterance);
+  } catch (error) {
+    toast("Не удалось озвучить слово");
+  }
+}
+
+function toast(message) {
+  const box = document.createElement("div");
+  box.className = "toast";
+  box.textContent = message;
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 2500);
+}
+
+/* ---------- прогресс ---------- */
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem("hh-progress") || "{}");
+  } catch (error) {
+    return {};
+  }
+}
+
+function saveDayResult(lang, day, score) {
+  const progress = loadProgress();
+  progress[lang] = progress[lang] || {};
+  const previous = progress[lang][day];
+  if (previous === undefined || score > previous) progress[lang][day] = score;
+  localStorage.setItem("hh-progress", JSON.stringify(progress));
+}
+
+/* ---------- экраны ---------- */
+
+function setHeader(text, showBack) {
+  headerBadge.textContent = text;
+  backButton.hidden = !showBack;
+}
+
+function renderStart() {
+  state.screen = "start";
+  setHeader("старт", false);
+
+  app.innerHTML = `
+    <section class="intro">
+      <div class="eyebrow">СНАЧАЛА — КОРОТКАЯ ПРОВЕРКА</div>
+      <h1>30 дней практики<br>по 10 заданий в день.</h1>
+      <p class="muted">Выбери язык, пройди короткий тест уровня и получи план на месяц с озвучкой слов.</p>
+    </section>
+    <div class="language-choice">
+      <button class="language-button" data-action="start-test" data-language="en">🇬🇧 Английский — 30 дней</button>
+      <button class="language-button" data-action="start-test" data-language="es">🇪🇸 Испанский — 30 дней</button>
+    </div>`;
+}
+
+function startTest(lang) {
+  state.language = lang;
+  state.testIndex = 0;
+  state.testScore = 0;
+  state.screen = "test";
+  state.level = "";
+  renderTest();
+}
+
+function renderTest() {
+  const info = LANGUAGES[state.language];
+  const test = TESTS[state.language];
+  const item = test[state.testIndex];
+  const progress = (state.testIndex / test.length) * 100;
+
+  setHeader(info.flag + " " + info.label, true);
+
+  app.innerHTML = `
+    <section class="intro">
+      <div class="eyebrow">ПРОВЕРКА УРОВНЯ · ВОПРОС ${state.testIndex + 1} ИЗ ${test.length}</div>
+      <h1>Выбери ответ</h1>
+    </section>
+    <section class="card">
+      <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
+      <div class="question">${item.q}</div>
+      <div class="options">
+        ${item.a.map((answer, index) =>
+          `<button class="option" data-action="test-answer" data-choice="${index}">${answer}</button>`
+        ).join("")}
+      </div>
+      <p class="feedback" id="testFeedback"></p>
+      <button class="primary" id="nextQuestion" data-action="next-question" hidden>Дальше</button>
+    </section>`;
+}
+
+function answerTest(choice) {
+  const item = TESTS[state.language][state.testIndex];
+  const buttons = app.querySelectorAll('[data-action="test-answer"]');
+  buttons.forEach(button => button.disabled = true);
+
+  const feedback = document.getElementById("testFeedback");
+
+  if (choice === item.correct) {
+    state.testScore++;
+    buttons[choice].classList.add("correct");
+    feedback.textContent = "Верно!";
+    feedback.style.color = "var(--green)";
+  } else {
+    buttons[choice].classList.add("wrong");
+    buttons[item.correct].classList.add("correct");
+    feedback.textContent = "Ничего страшного — продолжаем.";
+    feedback.style.color = "var(--muted)";
   }
 
-  renderStart();
+  document.getElementById("nextQuestion").hidden = false;
+}
+
+function nextQuestion() {
+  state.testIndex++;
+  if (state.testIndex < TESTS[state.language].length) {
+    renderTest();
+    return;
+  }
+  state.level = state.testScore <= 1 ? "A1" : state.testScore <= 3 ? "A2" : "B1";
+  renderResult();
+}
+
+function renderResult() {
+  const names = { A1: "Начальный", A2: "Базовый", B1: "Уверенный базовый" };
+  const info = LANGUAGES[state.language];
+  state.screen = "result";
+
+  setHeader(info.flag + " уровень " + state.level, true);
+
+  app.innerHTML = `
+    <section class="intro">
+      <div class="eyebrow">ПРОВЕРКА ЗАВЕРШЕНА</div>
+      <h1>Твой уровень — ${state.level}</h1>
+      <p class="muted">${names[state.level]} · правильных ответов ${state.testScore} из ${TESTS[state.language].length}. Оценка предварительная.</p>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0">План на 30 дней</h2>
+      <p class="muted">Каждый день — 10 заданий и озвучка слов. Дни можно проходить в любом порядке.</p>
+      <button class="primary" data-action="open-plan">Открыть план</button>
+    </section>`;
+}
+
+function renderPlan() {
+  const info = LANGUAGES[state.language];
+  state.screen = "plan";
+  setHeader(info.flag + " план на месяц", true);
+
+  const progress = loadProgress()[state.language] || {};
+  const cards = WORDS[state.language].map((group, index) => {
+    const day = index + 1;
+    const score = progress[day];
+    const done = score === 10;
+    const meta = done ? "✓ 10/10" : score ? score + "/10" : "10 заданий";
+    return `
+      <button class="day-card ${done ? "done" : ""}" data-action="open-day" data-day="${day}">
+        <span class="day-number">${day}</span>
+        <span class="day-meta">${meta}</span>
+      </button>`;
+  }).join("");
+
+  app.innerHTML = `
+    <section class="intro">
+      <div class="eyebrow">${state.level ? "УРОВЕНЬ " + state.level : "ПЛАН ОБУЧЕНИЯ"}</div>
+      <h1>Выбери день</h1>
+      <p class="muted">В каждом дне — 4 новых слова, 8 вопросов на перевод, задание на слух и повторение.</p>
+    </section>
+    <div class="day-grid">${cards}</div>`;
+}
+
+function renderDay() {
+  const info = LANGUAGES[state.language];
+  const day = state.day;
+  state.screen = "day";
+  state.dayWords = WORDS[state.language][day - 1];
+  state.tasks = buildDayTasks(state.language, day);
+  state.answers = [];
+
+  setHeader(info.flag + " день " + day, true);
+
+  const words = state.dayWords.map((pair, index) => `
+    <li>
+      <button class="speak" data-action="speak-word" data-index="${index}">🔊</button>
+      <span><strong>${pair[0]}</strong> — ${pair[1]}</span>
+    </li>`).join("");
+
+  const tasks = state.tasks.map((task, index) => `
+    <section class="task" id="task-${index}">
+      <h3>${index + 1}. ${task.prompt}</h3>
+      <button class="speak" data-action="speak-task" data-task="${index}">🔊 Прослушать</button>
+      <div class="options">
+        ${task.options.map((option, choice) =>
+          `<button class="option" data-action="day-answer" data-task="${index}" data-choice="${choice}">${option}</button>`
+        ).join("")}
+      </div>
+      <p class="feedback" id="fb-${index}"></p>
+    </section>`).join("");
+
+  app.innerHTML = `
+    <section class="intro">
+      <div class="eyebrow">ДЕНЬ ${day} ИЗ 30</div>
+      <h1>Слова дня и практика</h1>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Слова дня</h2>
+      <ul class="word-list">${words}</ul>
+    </section>
+
+    <div class="card" style="margin-top:14px">
+      <div style="display:flex;justify-content:space-between;font-size:14px" class="muted">
+        <span>Отвечено</span>
+        <strong id="dayCount">0 / ${state.tasks.length}</strong>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="dayProgress" style="width:0"></div></div>
+    </div>
+
+    ${tasks}
+
+    <div id="daySummary"></div>`;
+}
+
+function answerDay(taskIndex, choice) {
+  if (state.answers.some(answer => answer.task === taskIndex)) return;
+
+  const task = state.tasks[taskIndex];
+  const card = document.getElementById("task-" + taskIndex);
+  const buttons = card.querySelectorAll(".option");
+  buttons.forEach(button => button.disabled = true);
+
+  const isCorrect = choice === task.correct;
+  buttons[choice].classList.add(isCorrect ? "correct" : "wrong");
+  if (!isCorrect) buttons[task.correct].classList.add("correct");
+
+  const feedback = document.getElementById("fb-" + taskIndex);
+  feedback.textContent = isCorrect ? "Верно! 🎉" : "Правильный ответ подсвечен зелёным.";
+  feedback.style.color = isCorrect ? "var(--green)" : "var(--muted)";
+
+  state.answers.push({ task: taskIndex, correct: isCorrect });
+  updateDayProgress();
+
+  if (state.answers.length === state.tasks.length) finishDay();
+}
+
+function updateDayProgress() {
+  const answered = state.answers.length;
+  const total = state.tasks.length;
+  document.getElementById("dayCount").textContent = answered + " / " + total;
+  document.getElementById("dayProgress").style.width = (answered / total) * 100 + "%";
+}
+
+function finishDay() {
+  const score = state.answers.filter(answer => answer.correct).length;
+  saveDayResult(state.language, state.day, score);
+
+  const isLast = state.day >= 30;
+  const box = document.getElementById("daySummary");
+
+  box.innerHTML = `
+    <section class="card" style="margin-top:14px">
+      <div class="eyebrow">ДЕНЬ ${state.day} ЗАВЕРШЁН</div>
+      <h1 style="font-size:26px">${score} из 10</h1>
+      <p class="muted">${score >= 8 ? "Отличный результат — двигаемся дальше." : "Повтори слова этого дня завтра перед новым."}</p>
+      <button class="primary" data-action="next-day">${isLast ? "К плану" : "Следующий день"}</button>
+      <button class="secondary" data-action="open-plan">План на месяц</button>
+    </section>`;
+
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- события ---------- */
+
+app.addEventListener("click", event => {
+  const element = event.target.closest("[data-action]");
+  if (!element) return;
+
+  const action = element.dataset.action;
+
+  if (action === "start-test") {
+    startTest(element.dataset.language);
+  } else if (action === "test-answer") {
+    answerTest(Number(element.dataset.choice));
+  } else if (action === "next-question") {
+    nextQuestion();
+  } else if (action === "open-plan") {
+    renderPlan();
+  } else if (action === "open-day") {
+    state.day = Number(element.dataset.day);
+    renderDay();
+  } else if (action === "speak-word") {
+    speak(state.dayWords[Number(element.dataset.index)][0]);
+  } else if (action === "speak-task") {
+    speak(state.tasks[Number(element.dataset.task)].speak);
+  } else if (action === "day-answer") {
+    if (!element.disabled) {
+      answerDay(Number(element.dataset.task), Number(element.dataset.choice));
+    }
+  } else if (action === "next-day") {
+    if (state.day >= 30) {
+      renderPlan();
+    } else {
+      state.day += 1;
+      renderDay();
+    }
+  }
+});
+
+backButton.addEventListener("click", () => {
+  if (state.screen === "day") {
+    renderPlan();
+  } else {
+    state.language = "";
+    state.level = "";
+    renderStart();
+  }
+});
+
+if (window.speechSynthesis) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+
+if (window.Telegram && window.Telegram.WebApp) {
+  window.Telegram.WebApp.ready();
+  window.Telegram.WebApp.expand();
+}
+
+renderStart();
 </script>
 </body>
 </html>
