@@ -15,7 +15,7 @@
       --purple: #7857ff;
       --green: #21845f;
       --red: #c74e4e;
-      --card: #fff;
+      --card: #ffffff;
     }
 
     * { box-sizing: border-box; }
@@ -34,7 +34,7 @@
       padding: 20px 18px 40px;
     }
 
-    header, .topline {
+    header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -54,6 +54,7 @@
     }
 
     .intro { margin: 30px 0 22px; }
+
     .eyebrow {
       color: var(--purple);
       font-size: 12px;
@@ -62,7 +63,12 @@
       text-transform: uppercase;
     }
 
-    h1 { margin: 6px 0; font-size: 31px; line-height: 1.1; }
+    h1 {
+      margin: 6px 0;
+      font-size: 31px;
+      line-height: 1.1;
+    }
+
     h2 { margin: 24px 0 12px; font-size: 20px; }
     .muted { color: var(--muted); }
 
@@ -74,31 +80,33 @@
       box-shadow: 0 8px 24px #22223308;
     }
 
-    .language-choice {
-      display: grid;
-      gap: 12px;
-      margin-top: 18px;
-    }
+    .language-choice { display: grid; gap: 12px; }
 
     button {
       font: inherit;
       cursor: pointer;
     }
 
-    .language-button, .option, .primary, .secondary {
+    .language-button,
+    .option,
+    .primary,
+    .secondary {
       width: 100%;
       border-radius: 15px;
       padding: 14px 16px;
       text-align: left;
     }
 
-    .language-button {
+    .language-button,
+    .option {
       border: 1px solid #e7e7ed;
-      background: white;
-      font-weight: 750;
+      background: #fff;
+      color: var(--ink);
     }
 
-    .language-button:hover, .option:hover { border-color: var(--purple); }
+    .language-button { font-weight: 750; }
+    .language-button:hover,
+    .option:hover:not(:disabled) { border-color: var(--purple); }
 
     .primary {
       margin-top: 14px;
@@ -113,6 +121,7 @@
       margin-top: 10px;
       border: 1px solid #e7e7ed;
       background: white;
+      color: var(--ink);
       text-align: center;
       font-weight: 750;
     }
@@ -132,16 +141,14 @@
       transition: width .2s;
     }
 
-    .question { margin: 8px 0 15px; font-size: 21px; font-weight: 800; }
-    .options { display: grid; gap: 9px; }
-
-    .option {
-      border: 1px solid #e7e7ed;
-      background: white;
-      color: var(--ink);
+    .question {
+      margin: 8px 0 15px;
+      font-size: 21px;
+      font-weight: 800;
     }
 
-    .option:disabled { cursor: default; }
+    .options { display: grid; gap: 9px; }
+    .option:disabled { cursor: default; opacity: 1; }
     .option.correct { border-color: var(--green); background: #eaf8f1; }
     .option.wrong { border-color: var(--red); background: #fff0f0; }
 
@@ -186,191 +193,524 @@
 <script>
   const tests = {
     en: [
-      { q: "Как переводится “Good morning”?", a: ["Доброе утро", "Спокойной ночи", "До свидания"], correct: 0 },
-      { q: "Выбери правильное: “She ___ a student.”", a: ["am", "is", "are"], correct: 1 },
-      { q: "Как сказать «Я живу здесь два года»?", a: ["I live here two years.", "I have lived here for two years.", "I am live here two years."], correct: 1 },
-      { q: "Выбери правильное: “If I ___ more time, I would travel.”", a: ["have", "had", "will have"], correct: 1 },
-      { q: "Что означает “although”?", a: ["потому что", "хотя", "поэтому"], correct: 1 }
+      {
+        q: "Как переводится “Good morning”?",
+        a: ["Доброе утро", "Спокойной ночи", "До свидания"],
+        correct: 0
+      },
+      {
+        q: "Выбери правильное: “She ___ a student.”",
+        a: ["am", "is", "are"],
+        correct: 1
+      },
+      {
+        q: "Как сказать «Я живу здесь два года»?",
+        a: [
+          "I live here two years.",
+          "I have lived here for two years.",
+          "I am live here two years."
+        ],
+        correct: 1
+      },
+      {
+        q: "Выбери правильное: “If I ___ more time, I would travel.”",
+        a: ["have", "had", "will have"],
+        correct: 1
+      },
+      {
+        q: "Что означает “although”?",
+        a: ["потому что", "хотя", "поэтому"],
+        correct: 1
+      }
     ],
+
     es: [
-      { q: "Как переводится “Gracias”?", a: ["Пожалуйста", "Спасибо", "Привет"], correct: 1 },
-      { q: "Выбери правильное: “Ella ___ estudiante.”", a: ["soy", "eres", "es"], correct: 2 },
-      { q: "Как сказать «Я живу здесь два года»?", a: ["Vivo aquí desde hace dos años.", "Vivo aquí dos años.", "Estoy vivir aquí dos años."], correct: 0 },
-      { q: "Выбери правильное: “Si ___ más tiempo, viajaría.”", a: ["tengo", "tuviera", "tendré"], correct: 1 },
-      { q: "Что означает “aunque”?", a: ["потому что", "хотя", "вместо"], correct: 1 }
+      {
+        q: "Как переводится “Gracias”?",
+        a: ["Пожалуйста", "Спасибо", "Привет"],
+        correct: 1
+      },
+      {
+        q: "Выбери правильное: “Ella ___ estudiante.”",
+        a: ["soy", "eres", "es"],
+        correct: 2
+      },
+      {
+        q: "Как сказать «Я живу здесь два года»?",
+        a: [
+          "Vivo aquí desde hace dos años.",
+          "Vivo aquí dos años.",
+          "Estoy vivir aquí dos años."
+        ],
+        correct: 0
+      },
+      {
+        q: "Выбери правильное: “Si ___ más tiempo, viajaría.”",
+        a: ["tengo", "tuviera", "tendré"],
+        correct: 1
+      },
+      {
+        q: "Что означает “aunque”?",
+        a: ["потому что", "хотя", "вместо"],
+        correct: 1
+      }
     ]
   };
 
   const exercises = {
     en: {
       A1: [
-        { q: "Выбери перевод: “I am happy.”", a: ["Я счастлив(а).", "Я устал(а).", "Я голоден / голодна."], c: 0 },
-        { q: "Вставь слово: “They ___ my friends.”", a: ["is", "are", "am"], c: 1 }
+        {
+          q: "Выбери перевод: “I am hungry.”",
+          a: ["Я голоден / голодна.", "Я счастлив(а).", "Я устал(а)."],
+          c: 0
+        },
+        {
+          q: "Вставь слово: “He ___ my brother.”",
+          a: ["am", "is", "are"],
+          c: 1
+        },
+        {
+          q: "Как будет «кошка»?",
+          a: ["dog", "cat", "bird"],
+          c: 1
+        },
+        {
+          q: "Выбери правильный вариант: “They ___ at home.”",
+          a: ["is", "am", "are"],
+          c: 2
+        },
+        {
+          q: "Как сказать «Мне нравится музыка»?",
+          a: ["I like music.", "I likes music.", "I liking music."],
+          c: 0
+        },
+        {
+          q: "Выбери перевод: “Where is the station?”",
+          a: ["Где станция?", "Который час?", "Как тебя зовут?"],
+          c: 0
+        }
       ],
+
       A2: [
-        { q: "Выбери правильное: “Yesterday we ___ a film.”", a: ["watch", "watched", "watching"], c: 1 },
-        { q: "Как сказать «Я уже сделал домашнее задание»?", a: ["I already did my homework.", "I have already done my homework.", "I have already do my homework."], c: 1 }
+        {
+          q: "Вчера мы смотрели фильм: “Yesterday we ___ a film.”",
+          a: ["watch", "watched", "watching"],
+          c: 1
+        },
+        {
+          q: "Выбери правильное: “She ___ to work every day.”",
+          a: ["go", "goes", "going"],
+          c: 1
+        },
+        {
+          q: "Как сказать «Я уже сделал(а) домашнее задание»?",
+          a: [
+            "I have already done my homework.",
+            "I already do my homework.",
+            "I has already done my homework."
+          ],
+          c: 0
+        },
+        {
+          q: "Вставь слово: “There ___ two chairs in the room.”",
+          a: ["is", "are", "was"],
+          c: 1
+        },
+        {
+          q: "Выбери правильное: “This book is ___ than that one.”",
+          a: ["interesting", "more interesting", "most interesting"],
+          c: 1
+        },
+        {
+          q: "Как сказать «Мы собираемся навестить друзей»?",
+          a: [
+            "We are going to visit our friends.",
+            "We going visit our friends.",
+            "We are visit our friends."
+          ],
+          c: 0
+        }
       ],
+
       B1: [
-        { q: "Выбери правильное: “If I had known, I ___ you.”", a: ["would call", "would have called", "will call"], c: 1 },
-        { q: "Выбери подходящее слово: “The meeting was ___ because of the weather.”", a: ["put off", "put on", "put up"], c: 0 }
+        {
+          q: "Выбери правильное: “If I had known, I ___ you.”",
+          a: ["would call", "would have called", "will call"],
+          c: 1
+        },
+        {
+          q: "Вставь фразовый глагол: “The meeting was ___ because of the weather.”",
+          a: ["put off", "put on", "put up"],
+          c: 0
+        },
+        {
+          q: "Выбери правильное: “She has worked here ___ 2022.”",
+          a: ["for", "since", "during"],
+          c: 1
+        },
+        {
+          q: "Как правильно закончить: “I’m looking forward ___ you.”",
+          a: ["to see", "to seeing", "see"],
+          c: 1
+        },
+        {
+          q: "Выбери связку: “It was raining. ___, we went for a walk.”",
+          a: ["However", "Because", "Unless"],
+          c: 0
+        },
+        {
+          q: "Выбери правильный пассивный залог: “The letters ___ yesterday.”",
+          a: ["were sent", "sent", "are send"],
+          c: 0
+        }
       ]
     },
+
     es: {
       A1: [
-        { q: "Выбери перевод: “Estoy feliz.”", a: ["Я счастлив(а).", "Я устал(а).", "Я голоден / голодна."], c: 0 },
-        { q: "Вставь слово: “Ellos ___ mis amigos.”", a: ["es", "son", "soy"], c: 1 }
+        {
+          q: "Выбери перевод: “Estoy cansado.”",
+          a: ["Я устал(а).", "Я счастлив(а).", "Я голоден / голодна."],
+          c: 0
+        },
+        {
+          q: "Вставь слово: “Ella ___ mi hermana.”",
+          a: ["soy", "eres", "es"],
+          c: 2
+        },
+        {
+          q: "Как будет «собака»?",
+          a: ["gato", "perro", "pájaro"],
+          c: 1
+        },
+        {
+          q: "Выбери правильное: “Nosotros ___ estudiantes.”",
+          a: ["somos", "son", "soy"],
+          c: 0
+        },
+        {
+          q: "Как сказать «Мне нравится музыка»?",
+          a: ["Me gusta la música.", "Me gustan la música.", "Yo gusta música."],
+          c: 0
+        },
+        {
+          q: "Что означает “¿Dónde está la estación?”",
+          a: ["Где станция?", "Который час?", "Как тебя зовут?"],
+          c: 0
+        }
       ],
+
       A2: [
-        { q: "Выбери правильное: “Ayer ___ una película.”", a: ["veo", "vi", "viendo"], c: 1 },
-        { q: "Как сказать «Я уже сделал(а) домашнее задание»?", a: ["Ya hice la tarea.", "Ya hago la tarea.", "Ya haciendo la tarea."], c: 0 }
+        {
+          q: "Вчера мы смотрели фильм: “Ayer ___ una película.”",
+          a: ["veo", "vi", "viendo"],
+          c: 1
+        },
+        {
+          q: "Выбери правильное: “Ella ___ al trabajo todos los días.”",
+          a: ["voy", "va", "van"],
+          c: 1
+        },
+        {
+          q: "Как сказать «Я уже сделал(а) домашнее задание»?",
+          a: ["Ya hice la tarea.", "Ya hago la tarea ayer.", "Ya haciendo la tarea."],
+          c: 0
+        },
+        {
+          q: "Вставь слово: “Hay ___ libros en la mesa.”",
+          a: ["una", "unos", "un"],
+          c: 1
+        },
+        {
+          q: "Выбери правильное: “Mi casa es ___ que la tuya.”",
+          a: ["más grande", "muy grande", "la grande"],
+          c: 0
+        },
+        {
+          q: "Как сказать «Мы собираемся навестить друзей»?",
+          a: [
+            "Vamos a visitar a nuestros amigos.",
+            "Somos visitar nuestros amigos.",
+            "Vamos visitar a nuestros amigos ayer."
+          ],
+          c: 0
+        }
       ],
+
       B1: [
-        { q: "Выбери правильное: “Si lo hubiera sabido, te ___.”", a: ["llamaría", "habría llamado", "llamo"], c: 1 },
-        { q: "Что означает “sin embargo”?", a: ["например", "однако", "сначала"], c: 1 }
+        {
+          q: "Выбери правильное: “Si lo hubiera sabido, te ___.”",
+          a: ["llamaría", "habría llamado", "llamo"],
+          c: 1
+        },
+        {
+          q: "Что означает “sin embargo”?",
+          a: ["например", "однако", "сначала"],
+          c: 1
+        },
+        {
+          q: "Выбери правильное: “Vivo aquí ___ hace tres años.”",
+          a: ["desde", "por", "en"],
+          c: 0
+        },
+        {
+          q: "Вставь форму: “Espero que tú ___ pronto.”",
+          a: ["vienes", "vengas", "viniste"],
+          c: 1
+        },
+        {
+          q: "Выбери связку: “Estaba cansado; ___, terminó el trabajo.”",
+          a: ["sin embargo", "porque", "aunque"],
+          c: 0
+        },
+        {
+          q: "Выбери правильную форму: “La novela ___ por una autora famosa.”",
+          a: ["fue escrita", "escribió", "ha escribir"],
+          c: 0
+        }
       ]
     }
   };
 
   const app = document.getElementById("app");
-  const badge = document.getElementById("headerBadge");
-  let lang = "";
+  const headerBadge = document.getElementById("headerBadge");
+
+  let language = "";
   let questionIndex = 0;
   let score = 0;
   let level = "";
 
-  function chooseLanguage(language) {
-    lang = language;
+  function renderStart() {
+    language = "";
+    questionIndex = 0;
+    score = 0;
+    headerBadge.textContent = "Начнём с уровня";
+
+    app.innerHTML = `
+      <section class="intro">
+        <div class="eyebrow">СНАЧАЛА — КОРОТКАЯ ПРОВЕРКА</div>
+        <h1>Подберём задания<br>по твоему уровню.</h1>
+        <p class="muted">
+          Выбери язык и ответь на пять вопросов.
+          Затем мы предложим задания подходящей сложности.
+        </p>
+      </section>
+
+      <div class="language-choice">
+        <button class="language-button" data-language="en">
+          🇬🇧 Проверить английский
+        </button>
+        <button class="language-button" data-language="es">
+          🇪🇸 Проверить испанский
+        </button>
+      </div>`;
+  }
+
+  function startTest(selectedLanguage) {
+    language = selectedLanguage;
     questionIndex = 0;
     score = 0;
     renderTest();
   }
 
-  function renderStart() {
-    badge.textContent = "Начнём с уровня";
-    app.innerHTML = `
-      <section class="intro">
-        <div class="eyebrow">СНАЧАЛА — КОРОТКАЯ ПРОВЕРКА</div>
-        <h1>Подберём задания<br>по твоему уровню.</h1>
-        <p class="muted">Выбери язык. Ответь на 5 вопросов — и получишь подходящий стартовый уровень.</p>
-      </section>
-      <div class="language-choice">
-        <button class="language-button" onclick="chooseLanguage('en')">🇬🇧 Проверить английский</button>
-        <button class="language-button" onclick="chooseLanguage('es')">🇪🇸 Проверить испанский</button>
-      </div>`;
-  }
-
   function renderTest() {
-    badge.textContent = lang === "en" ? "🇬🇧 English" : "🇪🇸 Español";
-    const item = tests[lang][questionIndex];
-    const progress = (questionIndex / tests[lang].length) * 100;
+    const test = tests[language];
+    const item = test[questionIndex];
+    const progress = (questionIndex / test.length) * 100;
+
+    headerBadge.textContent =
+      language === "en" ? "🇬🇧 English" : "🇪🇸 Español";
 
     app.innerHTML = `
       <section class="intro">
-        <div class="eyebrow">ПРОВЕРКА УРОВНЯ · ВОПРОС ${questionIndex + 1} ИЗ ${tests[lang].length}</div>
+        <div class="eyebrow">
+          ПРОВЕРКА УРОВНЯ · ВОПРОС ${questionIndex + 1} ИЗ ${test.length}
+        </div>
         <h1>Выбери ответ</h1>
       </section>
+
       <section class="card">
-        <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
-        <div class="question">${item.q}</div>
-        <div class="options">
-          ${item.a.map((answer, i) => `<button class="option" onclick="answerTest(${i})">${answer}</button>`).join("")}
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${progress}%"></div>
         </div>
-        <p id="feedback" class="feedback"></p>
-        <button id="nextButton" class="primary" style="display:none" onclick="nextQuestion()">Дальше</button>
-        <button class="secondary" onclick="renderStart()">Выбрать другой язык</button>
+
+        <div class="question">${item.q}</div>
+
+        <div class="options">
+          ${item.a.map((answer, index) => `
+            <button class="option" data-test-choice="${index}">
+              ${answer}
+            </button>
+          `).join("")}
+        </div>
+
+        <p id="testFeedback" class="feedback" aria-live="polite"></p>
+
+        <button id="nextQuestion" class="primary" hidden>
+          Дальше
+        </button>
+
+        <button class="secondary" id="changeLanguage">
+          Выбрать другой язык
+        </button>
       </section>`;
   }
 
   function answerTest(choice) {
-    const item = tests[lang][questionIndex];
-    const buttons = document.querySelectorAll("#app .option");
+    const item = tests[language][questionIndex];
+    const buttons = app.querySelectorAll("[data-test-choice]");
     buttons.forEach(button => button.disabled = true);
+
+    const feedback = document.getElementById("testFeedback");
 
     if (choice === item.correct) {
       score++;
       buttons[choice].classList.add("correct");
-      document.getElementById("feedback").textContent = "Верно!";
-      document.getElementById("feedback").style.color = "var(--green)";
+      feedback.textContent = "Верно!";
+      feedback.style.color = "var(--green)";
     } else {
       buttons[choice].classList.add("wrong");
       buttons[item.correct].classList.add("correct");
-      document.getElementById("feedback").textContent = "Ничего страшного — продолжаем.";
-      document.getElementById("feedback").style.color = "var(--muted)";
+      feedback.textContent = "Ничего страшного — продолжаем.";
+      feedback.style.color = "var(--muted)";
     }
 
-    document.getElementById("nextButton").style.display = "block";
+    document.getElementById("nextQuestion").hidden = false;
   }
 
-  function nextQuestion() {
+  function goToNextQuestion() {
     questionIndex++;
-    if (questionIndex < tests[lang].length) {
+
+    if (questionIndex < tests[language].length) {
       renderTest();
       return;
     }
 
-    level = score <= 1 ? "A1" : score <= 3 ? "A2" : "B1";
+    if (score <= 1) {
+      level = "A1";
+    } else if (score <= 3) {
+      level = "A2";
+    } else {
+      level = "B1";
+    }
+
     renderResult();
   }
 
   function renderResult() {
-    const names = {
+    const levelNames = {
       A1: "Начальный",
       A2: "Базовый",
       B1: "Уверенный базовый"
     };
 
-    badge.textContent = `${lang === "en" ? "🇬🇧" : "🇪🇸"} Уровень ${level}`;
+    const languageName = language === "en" ? "🇬🇧 English" : "🇪🇸 Español";
+    const tasks = exercises[language][level];
 
-    const tasks = exercises[lang][level];
+    headerBadge.textContent = `${languageName} · ${level}`;
+
     app.innerHTML = `
       <section class="intro">
-        <div class="eyebrow">ТЕСТ ЗАВЕРШЁН</div>
+        <div class="eyebrow">ПРОВЕРКА ЗАВЕРШЕНА</div>
         <h1>Твой уровень — ${level}</h1>
-        <p class="muted">${names[level]} · правильных ответов: ${score} из ${tests[lang].length}. Это предварительная оценка.</p>
+        <p class="muted">
+          ${levelNames[level]} · правильных ответов: ${score} из 5.
+          Это предварительная оценка.
+        </p>
       </section>
-      <h2>Задания для тебя</h2>
-      <p class="muted">Выбери ответ в каждом задании — результат появится сразу.</p>
-      <div id="tasks"></div>
-      <button class="secondary" onclick="renderStart()">Пройти проверку заново</button>`;
 
-    const container = document.getElementById("tasks");
+      <h2>Задания для тебя</h2>
+      <p class="muted">
+        Для уровня ${level} подготовлено ${tasks.length} заданий.
+        Выбери ответ — результат появится сразу.
+      </p>
+
+      <div id="taskList"></div>
+
+      <button class="secondary" id="restartTest">
+        Пройти проверку заново
+      </button>`;
+
+    const taskList = document.getElementById("taskList");
+
     tasks.forEach((task, taskIndex) => {
       const section = document.createElement("section");
       section.className = "task";
+
       section.innerHTML = `
         <h3>Задание ${taskIndex + 1}: ${task.q}</h3>
         <div class="options">
-          ${task.a.map((answer, i) =>
-            `<button class="option" data-task="${taskIndex}" data-choice="${i}">${answer}</button>`
-          ).join("")}
+          ${task.a.map((answer, choiceIndex) => `
+            <button
+              class="option"
+              data-task="${taskIndex}"
+              data-choice="${choiceIndex}">
+              ${answer}
+            </button>
+          `).join("")}
         </div>
-        <p class="feedback" id="taskFeedback${taskIndex}"></p>`;
+        <p class="feedback" id="taskFeedback${taskIndex}" aria-live="polite"></p>`;
 
-      section.querySelectorAll(".option").forEach(button => {
-        button.addEventListener("click", () => answerTask(taskIndex, Number(button.dataset.choice), task.c));
-      });
-
-      container.appendChild(section);
+      taskList.appendChild(section);
     });
   }
 
-  function answerTask(taskIndex, choice, correct) {
-    const buttons = document.querySelectorAll(`[data-task="${taskIndex}"]`);
+  function answerTask(taskIndex, choice) {
+    const task = exercises[language][level][taskIndex];
+    const buttons = app.querySelectorAll(`[data-task="${taskIndex}"]`);
     buttons.forEach(button => button.disabled = true);
 
     const feedback = document.getElementById(`taskFeedback${taskIndex}`);
-    if (choice === correct) {
+
+    if (choice === task.c) {
       buttons[choice].classList.add("correct");
       feedback.textContent = "Правильно! Отличная работа 🎉";
       feedback.style.color = "var(--green)";
     } else {
       buttons[choice].classList.add("wrong");
-      buttons[correct].classList.add("correct");
-      feedback.textContent = "Попробуй запомнить правильный вариант и переходи дальше.";
+      buttons[task.c].classList.add("correct");
+      feedback.textContent = "Посмотри на правильный вариант и попробуй запомнить.";
       feedback.style.color = "var(--muted)";
     }
   }
+
+  app.addEventListener("click", event => {
+    const languageButton = event.target.closest("[data-language]");
+    if (languageButton) {
+      startTest(languageButton.dataset.language);
+      return;
+    }
+
+    const testButton = event.target.closest("[data-test-choice]");
+    if (testButton && !testButton.disabled) {
+      answerTest(Number(testButton.dataset.testChoice));
+      return;
+    }
+
+    if (event.target.closest("#nextQuestion")) {
+      goToNextQuestion();
+      return;
+    }
+
+    if (event.target.closest("#changeLanguage")) {
+      renderStart();
+      return;
+    }
+
+    const taskButton = event.target.closest("[data-task][data-choice]");
+    if (taskButton && !taskButton.disabled) {
+      answerTask(
+        Number(taskButton.dataset.task),
+        Number(taskButton.dataset.choice)
+      );
+      return;
+    }
+
+    if (event.target.closest("#restartTest")) {
+      renderStart();
+    }
+  });
 
   if (window.Telegram && window.Telegram.WebApp) {
     window.Telegram.WebApp.ready();
