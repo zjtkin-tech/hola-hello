@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#f7f7f2">
   <title>¡Hola, Hello! — учи языки</title>
   <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
-
   <style>
     :root {
       --bg: #f7f7f2;
@@ -15,7 +14,7 @@
       --purple: #7857ff;
       --green: #21845f;
       --red: #c74e4e;
-      --card: #ffffff;
+      --card: #fff;
     }
 
     * { box-sizing: border-box; }
@@ -38,7 +37,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand { font-size: 19px; font-weight: 850; }
@@ -59,7 +58,7 @@
       background: transparent;
       color: var(--muted);
       font: inherit;
-      padding: 4px 2px;
+      padding: 4px;
     }
 
     .intro { margin: 26px 0 18px; }
@@ -76,21 +75,23 @@
     h2 { margin: 20px 0 10px; font-size: 19px; }
     .muted { color: var(--muted); }
 
-    .card {
-      padding: 18px;
+    .card, .task {
+      padding: 17px;
       border: 1px solid #ebeaf0;
-      border-radius: 22px;
+      border-radius: 20px;
       background: var(--card);
       box-shadow: 0 8px 24px #22223308;
     }
 
+    .task { margin-top: 12px; }
+
     button { font: inherit; cursor: pointer; }
 
-    .language-choice, .options { display: grid; gap: 9px; }
+    .stack, .options { display: grid; gap: 9px; }
 
     .language-button, .option, .primary, .secondary {
       width: 100%;
-      border-radius: 15px;
+      border-radius: 14px;
       padding: 13px 15px;
       text-align: left;
     }
@@ -102,7 +103,6 @@
     }
 
     .language-button { font-weight: 750; }
-
     .option:disabled { cursor: default; opacity: 1; }
     .option.correct { border-color: var(--green); background: #eaf8f1; }
     .option.wrong { border-color: var(--red); background: #fff0f0; }
@@ -116,7 +116,7 @@
       font-weight: 800;
     }
 
-    .primary:disabled { opacity: .6; cursor: wait; }
+    .primary:disabled { opacity: .65; }
 
     .secondary {
       margin-top: 10px;
@@ -125,6 +125,27 @@
       color: var(--ink);
       text-align: center;
       font-weight: 750;
+    }
+
+    .speak {
+      margin-top: 9px;
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 11px;
+      background: #f0edff;
+      color: var(--purple);
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .question { margin: 8px 0 0; font-size: 19px; font-weight: 800; }
+    .task h3 { margin: 0; font-size: 15px; line-height: 1.4; }
+
+    .feedback {
+      min-height: 20px;
+      margin: 10px 0 0;
+      font-size: 14px;
+      font-weight: 700;
     }
 
     .progress-track {
@@ -142,15 +163,6 @@
       transition: width .2s;
     }
 
-    .question { margin: 8px 0 0; font-size: 20px; font-weight: 800; }
-
-    .feedback {
-      min-height: 20px;
-      margin: 10px 0 0;
-      font-size: 14px;
-      font-weight: 750;
-    }
-
     .day-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -163,15 +175,15 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      padding: 10px 4px;
+      padding: 10px 3px;
       border: 1px solid #e7e7ed;
-      border-radius: 14px;
+      border-radius: 13px;
       background: #fff;
       color: var(--ink);
     }
 
     .day-card.done { border-color: #bfe8d5; background: #eaf8f1; }
-    .day-number { font-size: 15px; font-weight: 850; }
+    .day-number { font-weight: 850; }
     .day-meta { color: var(--muted); font-size: 10px; }
 
     .word-list {
@@ -184,25 +196,14 @@
 
     .word-list li { display: flex; align-items: center; gap: 8px; }
 
-    .speak {
-      border: 0;
-      border-radius: 10px;
-      padding: 7px 10px;
-      background: #f0edff;
-      color: var(--purple);
-      font-size: 13px;
-      font-weight: 750;
+    .answer-input {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      font: inherit;
     }
-
-    .task {
-      margin-top: 12px;
-      padding: 16px;
-      border: 1px solid #ebeaf0;
-      border-radius: 18px;
-      background: #fff;
-    }
-
-    .task h3 { margin: 0; font-size: 15px; line-height: 1.35; }
 
     .note {
       margin-top: 22px;
@@ -213,7 +214,7 @@
 
     .toast {
       position: fixed;
-      z-index: 9;
+      z-index: 10;
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
@@ -231,19 +232,19 @@
   <header>
     <button id="backButton" class="back" hidden>← Назад</button>
     <div class="brand">¡Hola, <span>Hello!</span></div>
-    <div id="headerBadge" class="badge">старт</div>
+    <div id="badge" class="badge">старт</div>
   </header>
 
   <div id="app"></div>
 
-  <p class="note">30 дней · 10 заданий в день · прогресс сохраняется на этом устройстве.</p>
+  <p class="note">Прогресс сохраняется на этом устройстве. Распознавание произношения зависит от браузера и микрофона.</p>
 </main>
 
 <script>
 "use strict";
 
-/* Адрес Worker из нашей переписки. Если у тебя другой — замени его. */
-const WORKER_URL = "https://quiet-meadow-87e8.zjtkin.workers.dev";
+/* Если адрес Worker у тебя отличается, замени только эту строку. */
+const WORKER_URL = "https://quiet-meadow-87e8.workers.dev";
 const PRICE_STARS = 100;
 
 const LANG = {
@@ -251,97 +252,97 @@ const LANG = {
   es: { name: "Español", flag: "🇪🇸", voice: "es-ES" }
 };
 
-/* 30 дней × 4 слова для каждого языка */
+/* 30 дней, по 4 новых слова на день для каждого языка. */
 const WORDS = {
   en: [
-    "Hello|Привет;Goodbye|Пока;Yes|Да;No|Нет",
-    "Please|Пожалуйста;Thank you|Спасибо;Sorry|Извините;Excuse me|Простите",
-    "Mother|Мама;Father|Папа;Sister|Сестра;Brother|Брат",
-    "Water|Вода;Bread|Хлеб;Tea|Чай;Coffee|Кофе",
-    "One|Один;Two|Два;Three|Три;Ten|Десять",
-    "Red|Красный;Blue|Синий;Green|Зелёный;Black|Чёрный",
-    "Day|День;Night|Ночь;Morning|Утро;Evening|Вечер",
-    "House|Дом;Room|Комната;Door|Дверь;Window|Окно",
-    "To eat|Есть;To drink|Пить;To sleep|Спать;To walk|Гулять",
-    "City|Город;Street|Улица;Shop|Магазин;School|Школа",
-    "Friend|Друг;Family|Семья;Child|Ребёнок;People|Люди",
-    "Hot|Горячий;Cold|Холодный;Big|Большой;Small|Маленький",
-    "To go|Идти;To come|Приходить;To see|Видеть;To know|Знать",
-    "Money|Деньги;Price|Цена;Cheap|Дешёвый;Expensive|Дорогой",
-    "Week|Неделя;Month|Месяц;Year|Год;Hour|Час",
-    "Work|Работа;To work|Работать;Rest|Отдых;To rest|Отдыхать",
-    "Book|Книга;Letter|Письмо;Word|Слово;Question|Вопрос",
-    "To ask|Спрашивать;To answer|Отвечать;To speak|Говорить;To listen|Слушать",
-    "Head|Голова;Hand|Рука;Eye|Глаз;Heart|Сердце",
-    "Sun|Солнце;Rain|Дождь;Snow|Снег;Wind|Ветер",
-    "Always|Всегда;Never|Никогда;Often|Часто;Sometimes|Иногда",
-    "Easy|Лёгкий;Difficult|Сложный;Fast|Быстрый;Slow|Медленный",
-    "To buy|Покупать;To sell|Продавать;To pay|Платить;To order|Заказывать",
-    "Train|Поезд;Bus|Автобус;Car|Машина;Plane|Самолёт",
-    "Left|Левый;Right|Правый;Near|Близко;Far|Далеко",
-    "To help|Помогать;To try|Пробовать;To learn|Учить;To remember|Помнить",
-    "Happy|Счастливый;Sad|Грустный;Tired|Уставший;Hungry|Голодный",
-    "To open|Открывать;To close|Закрывать;To start|Начинать;To finish|Заканчивать",
-    "Because|Потому что;But|Но;Also|Также;Maybe|Может быть",
-    "Today|Сегодня;Yesterday|Вчера;Tomorrow|Завтра;Now|Сейчас"
+    [["Hello","Привет"],["Goodbye","Пока"],["Yes","Да"],["No","Нет"]],
+    [["Please","Пожалуйста"],["Thank you","Спасибо"],["Sorry","Извините"],["Excuse me","Простите"]],
+    [["Mother","Мама"],["Father","Папа"],["Sister","Сестра"],["Brother","Брат"]],
+    [["Water","Вода"],["Bread","Хлеб"],["Tea","Чай"],["Coffee","Кофе"]],
+    [["One","Один"],["Two","Два"],["Three","Три"],["Ten","Десять"]],
+    [["Red","Красный"],["Blue","Синий"],["Green","Зелёный"],["Black","Чёрный"]],
+    [["Day","День"],["Night","Ночь"],["Morning","Утро"],["Evening","Вечер"]],
+    [["House","Дом"],["Room","Комната"],["Door","Дверь"],["Window","Окно"]],
+    [["Eat","Есть"],["Drink","Пить"],["Sleep","Спать"],["Walk","Гулять"]],
+    [["City","Город"],["Street","Улица"],["Shop","Магазин"],["School","Школа"]],
+    [["Friend","Друг"],["Family","Семья"],["Child","Ребёнок"],["People","Люди"]],
+    [["Hot","Горячий"],["Cold","Холодный"],["Big","Большой"],["Small","Маленький"]],
+    [["Go","Идти"],["Come","Приходить"],["See","Видеть"],["Know","Знать"]],
+    [["Money","Деньги"],["Price","Цена"],["Cheap","Дешёвый"],["Expensive","Дорогой"]],
+    [["Week","Неделя"],["Month","Месяц"],["Year","Год"],["Hour","Час"]],
+    [["Work","Работа"],["Rest","Отдых"],["Job","Должность"],["Break","Перерыв"]],
+    [["Book","Книга"],["Letter","Письмо"],["Word","Слово"],["Question","Вопрос"]],
+    [["Ask","Спрашивать"],["Answer","Отвечать"],["Speak","Говорить"],["Listen","Слушать"]],
+    [["Head","Голова"],["Hand","Рука"],["Eye","Глаз"],["Heart","Сердце"]],
+    [["Sun","Солнце"],["Rain","Дождь"],["Snow","Снег"],["Wind","Ветер"]],
+    [["Always","Всегда"],["Never","Никогда"],["Often","Часто"],["Sometimes","Иногда"]],
+    [["Easy","Лёгкий"],["Difficult","Сложный"],["Fast","Быстрый"],["Slow","Медленный"]],
+    [["Buy","Покупать"],["Sell","Продавать"],["Pay","Платить"],["Order","Заказывать"]],
+    [["Train","Поезд"],["Bus","Автобус"],["Car","Машина"],["Plane","Самолёт"]],
+    [["Left","Левый"],["Right","Правый"],["Near","Близко"],["Far","Далеко"]],
+    [["Help","Помогать"],["Try","Пробовать"],["Learn","Учить"],["Remember","Помнить"]],
+    [["Happy","Счастливый"],["Sad","Грустный"],["Tired","Уставший"],["Hungry","Голодный"]],
+    [["Open","Открывать"],["Close","Закрывать"],["Start","Начинать"],["Finish","Заканчивать"]],
+    [["Because","Потому что"],["But","Но"],["Also","Также"],["Maybe","Может быть"]],
+    [["Today","Сегодня"],["Yesterday","Вчера"],["Tomorrow","Завтра"],["Now","Сейчас"]]
   ],
   es: [
-    "Hola|Привет;Adiós|Пока;Sí|Да;No|Нет",
-    "Por favor|Пожалуйста;Gracias|Спасибо;Perdón|Извините;Lo siento|Мне жаль",
-    "Madre|Мама;Padre|Папа;Hermana|Сестра;Hermano|Брат",
-    "Agua|Вода;Pan|Хлеб;Té|Чай;Café|Кофе",
-    "Uno|Один;Dos|Два;Tres|Три;Diez|Десять",
-    "Rojo|Красный;Azul|Синий;Verde|Зелёный;Negro|Чёрный",
-    "Día|День;Noche|Ночь;Mañana|Утро;Tarde|Вечер",
-    "Casa|Дом;Habitación|Комната;Puerta|Дверь;Ventana|Окно",
-    "Comer|Есть;Beber|Пить;Dormir|Спать;Caminar|Гулять",
-    "Ciudad|Город;Calle|Улица;Tienda|Магазин;Escuela|Школа",
-    "Amigo|Друг;Familia|Семья;Niño|Ребёнок;Gente|Люди",
-    "Caliente|Горячий;Frío|Холодный;Grande|Большой;Pequeño|Маленький",
-    "Ir|Идти;Venir|Приходить;Ver|Видеть;Saber|Знать",
-    "Dinero|Деньги;Precio|Цена;Barato|Дешёвый;Caro|Дорогой",
-    "Semana|Неделя;Mes|Месяц;Año|Год;Hora|Час",
-    "Trabajo|Работа;Trabajar|Работать;Descanso|Отдых;Descansar|Отдыхать",
-    "Libro|Книга;Carta|Письмо;Palabra|Слово;Pregunta|Вопрос",
-    "Preguntar|Спрашивать;Responder|Отвечать;Hablar|Говорить;Escuchar|Слушать",
-    "Cabeza|Голова;Mano|Рука;Ojo|Глаз;Corazón|Сердце",
-    "Sol|Солнце;Lluvia|Дождь;Nieve|Снег;Viento|Ветер",
-    "Siempre|Всегда;Nunca|Никогда;A menudo|Часто;A veces|Иногда",
-    "Fácil|Лёгкий;Difícil|Сложный;Rápido|Быстрый;Lento|Медленный",
-    "Comprar|Покупать;Vender|Продавать;Pagar|Платить;Pedir|Заказывать",
-    "Tren|Поезд;Autobús|Автобус;Coche|Машина;Avión|Самолёт",
-    "Izquierda|Левый;Derecha|Правый;Cerca|Близко;Lejos|Далеко",
-    "Ayudar|Помогать;Intentar|Пробовать;Aprender|Учить;Recordar|Помнить",
-    "Feliz|Счастливый;Triste|Грустный;Cansado|Уставший;Hambriento|Голодный",
-    "Abrir|Открывать;Cerrar|Закрывать;Empezar|Начинать;Terminar|Заканчивать",
-    "Porque|Потому что;Pero|Но;También|Также;Quizá|Может быть",
-    "Hoy|Сегодня;Ayer|Вчера;Mañana|Завтра;Ahora|Сейчас"
+    [["Hola","Привет"],["Adiós","Пока"],["Sí","Да"],["No","Нет"]],
+    [["Por favor","Пожалуйста"],["Gracias","Спасибо"],["Perdón","Извините"],["Lo siento","Мне жаль"]],
+    [["Madre","Мама"],["Padre","Папа"],["Hermana","Сестра"],["Hermano","Брат"]],
+    [["Agua","Вода"],["Pan","Хлеб"],["Té","Чай"],["Café","Кофе"]],
+    [["Uno","Один"],["Dos","Два"],["Tres","Три"],["Diez","Десять"]],
+    [["Rojo","Красный"],["Azul","Синий"],["Verde","Зелёный"],["Negro","Чёрный"]],
+    [["Día","День"],["Noche","Ночь"],["Mañana","Утро"],["Tarde","Вечер"]],
+    [["Casa","Дом"],["Habitación","Комната"],["Puerta","Дверь"],["Ventana","Окно"]],
+    [["Comer","Есть"],["Beber","Пить"],["Dormir","Спать"],["Caminar","Гулять"]],
+    [["Ciudad","Город"],["Calle","Улица"],["Tienda","Магазин"],["Escuela","Школа"]],
+    [["Amigo","Друг"],["Familia","Семья"],["Niño","Ребёнок"],["Gente","Люди"]],
+    [["Caliente","Горячий"],["Frío","Холодный"],["Grande","Большой"],["Pequeño","Маленький"]],
+    [["Ir","Идти"],["Venir","Приходить"],["Ver","Видеть"],["Saber","Знать"]],
+    [["Dinero","Деньги"],["Precio","Цена"],["Barato","Дешёвый"],["Caro","Дорогой"]],
+    [["Semana","Неделя"],["Mes","Месяц"],["Año","Год"],["Hora","Час"]],
+    [["Trabajo","Работа"],["Descanso","Отдых"],["Empleo","Должность"],["Pausa","Перерыв"]],
+    [["Libro","Книга"],["Carta","Письмо"],["Palabra","Слово"],["Pregunta","Вопрос"]],
+    [["Preguntar","Спрашивать"],["Responder","Отвечать"],["Hablar","Говорить"],["Escuchar","Слушать"]],
+    [["Cabeza","Голова"],["Mano","Рука"],["Ojo","Глаз"],["Corazón","Сердце"]],
+    [["Sol","Солнце"],["Lluvia","Дождь"],["Nieve","Снег"],["Viento","Ветер"]],
+    [["Siempre","Всегда"],["Nunca","Никогда"],["A menudo","Часто"],["A veces","Иногда"]],
+    [["Fácil","Лёгкий"],["Difícil","Сложный"],["Rápido","Быстрый"],["Lento","Медленный"]],
+    [["Comprar","Покупать"],["Vender","Продавать"],["Pagar","Платить"],["Pedir","Заказывать"]],
+    [["Tren","Поезд"],["Autobús","Автобус"],["Coche","Машина"],["Avión","Самолёт"]],
+    [["Izquierda","Левый"],["Derecha","Правый"],["Cerca","Близко"],["Lejos","Далеко"]],
+    [["Ayudar","Помогать"],["Intentar","Пробовать"],["Aprender","Учить"],["Recordar","Помнить"]],
+    [["Feliz","Счастливый"],["Triste","Грустный"],["Cansado","Уставший"],["Hambriento","Голодный"]],
+    [["Abrir","Открывать"],["Cerrar","Закрывать"],["Empezar","Начинать"],["Terminar","Заканчивать"]],
+    [["Porque","Потому что"],["Pero","Но"],["También","Также"],["Quizá","Может быть"]],
+    [["Hoy","Сегодня"],["Ayer","Вчера"],["Mañana","Завтра"],["Ahora","Сейчас"]]
   ]
 };
 
 const TESTS = {
   en: [
-    { q: "Как переводится “Good morning”?", a: ["Доброе утро", "Спокойной ночи", "До свидания"], c: 0 },
-    { q: "She ___ a student.", a: ["am", "is", "are"], c: 1 },
-    { q: "Как сказать «Я живу здесь два года»?", a: ["I live here two years.", "I have lived here for two years.", "I am live here two years."], c: 1 },
-    { q: "If I ___ more time, I would travel.", a: ["have", "had", "will have"], c: 1 },
-    { q: "Что означает “although”?", a: ["потому что", "хотя", "поэтому"], c: 1 }
+    {q:"Как переводится “Good morning”?",a:["Доброе утро","Спокойной ночи","До свидания"],c:0},
+    {q:"She ___ a student.",a:["am","is","are"],c:1},
+    {q:"Как сказать «Я живу здесь два года»?",a:["I live here two years.","I have lived here for two years.","I am live here two years."],c:1},
+    {q:"If I ___ more time, I would travel.",a:["have","had","will have"],c:1},
+    {q:"Что означает “although”?",a:["потому что","хотя","поэтому"],c:1}
   ],
   es: [
-    { q: "Как переводится “Gracias”?", a: ["Пожалуйста", "Спасибо", "Привет"], c: 1 },
-    { q: "Ella ___ estudiante.", a: ["soy", "eres", "es"], c: 2 },
-    { q: "Как сказать «Я живу здесь два года»?", a: ["Vivo aquí desde hace dos años.", "Vivo aquí dos años.", "Estoy vivir aquí dos años."], c: 0 },
-    { q: "Si ___ más tiempo, viajaría.", a: ["tengo", "tuviera", "tendré"], c: 1 },
-    { q: "Что означает “aunque”?", a: ["потому что", "хотя", "вместо"], c: 1 }
+    {q:"Как переводится “Gracias”?",a:["Пожалуйста","Спасибо","Привет"],c:1},
+    {q:"Ella ___ estudiante.",a:["soy","eres","es"],c:2},
+    {q:"Как сказать «Я живу здесь два года»?",a:["Vivo aquí desde hace dos años.","Vivo aquí dos años.","Estoy vivir aquí dos años."],c:0},
+    {q:"Si ___ más tiempo, viajaría.",a:["tengo","tuviera","tendré"],c:1},
+    {q:"Что означает “aunque”?",a:["потому что","хотя","вместо"],c:1}
   ]
 };
 
 const app = document.getElementById("app");
-const badge = document.getElementById("headerBadge");
+const badge = document.getElementById("badge");
 const backButton = document.getElementById("backButton");
 
 const state = {
-  language: "",
+  lang: "",
   level: "",
   screen: "start",
   testIndex: 0,
@@ -352,121 +353,103 @@ const state = {
   answered: []
 };
 
-function parseDayWords(language, day) {
-  return WORDS[language][day - 1].split(";").map(pair => {
-    const parts = pair.split("|");
-    return { word: parts[0], ru: parts[1] };
-  });
+function dayWords(lang, day) {
+  return WORDS[lang][day - 1].map(([word, ru]) => ({word, ru}));
 }
 
-function hashSeed(text) {
-  let hash = 2166136261;
-  for (let i = 0; i < text.length; i++) {
-    hash ^= text.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return hash >>> 0;
-}
-
-function seededRandom(seed) {
+function seeded(seed) {
   let value = seed || 1;
-  return function() {
+  return () => {
     value = (value * 1664525 + 1013904223) >>> 0;
     return value / 4294967296;
   };
 }
 
-function shuffled(list, random) {
-  const copy = list.slice();
-  for (let i = copy.length - 1; i > 0; i--) {
+function shuffle(list, random) {
+  const result = list.slice();
+  for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+    [result[i], result[j]] = [result[j], result[i]];
   }
-  return copy;
+  return result;
 }
 
 function makeOptions(correct, pool, random) {
-  const seen = new Set([correct]);
-  const wrong = [];
-
-  for (const item of shuffled(pool, random)) {
-    if (!seen.has(item)) {
-      seen.add(item);
-      wrong.push(item);
-    }
-    if (wrong.length === 2) break;
-  }
-
-  const options = shuffled([correct, ...wrong], random);
-  return { options, correct: options.indexOf(correct) };
+  const unique = [...new Set(pool)].filter(item => item !== correct);
+  const wrong = shuffle(unique, random).slice(0, 2);
+  const options = shuffle([correct, ...wrong], random);
+  return {options, correct: options.indexOf(correct)};
 }
 
-function makeDailyTasks(language, day) {
-  const today = parseDayWords(language, day);
-  const allWords = WORDS[language].flatMap((_, index) => parseDayWords(language, index + 1));
-  const earlier = WORDS[language]
-    .slice(0, day - 1)
-    .flatMap((_, index) => parseDayWords(language, index + 1));
-  const random = seededRandom(hashSeed(language + ":" + day));
+function makeTasks(lang, day, level) {
+  const today = dayWords(lang, day);
+  const all = WORDS[lang].flatMap((_, i) => dayWords(lang, i + 1));
+  const earlier = WORDS[lang].slice(0, day - 1)
+    .flatMap((_, i) => dayWords(lang, i + 1));
+  const random = seeded(day * 313 + (lang === "en" ? 19 : 47));
   const tasks = [];
 
-  today.forEach(item => {
-    const answer = makeOptions(item.ru, allWords.map(x => x.ru), random);
-    tasks.push({
-      prompt: `Как переводится “${item.word}”?`,
-      speak: item.word,
-      options: answer.options,
-      correct: answer.correct
-    });
-  });
+  // 4 вопросов: перевод на русский.
+  for (const item of today) {
+    const x = makeOptions(item.ru, all.map(w => w.ru), random);
+    tasks.push({type:"choice", prompt:`Как переводится “${item.word}”?`, speak:item.word, expected:item.word, options:x.options, correct:x.correct});
+  }
 
-  today.forEach(item => {
-    const answer = makeOptions(item.word, allWords.map(x => x.word), random);
-    tasks.push({
-      prompt: `Как сказать «${item.ru}»?`,
-      speak: item.word,
-      options: answer.options,
-      correct: answer.correct
-    });
-  });
+  // 4 вопроса: обратный перевод.
+  for (const item of today) {
+    const x = makeOptions(item.word, all.map(w => w.word), random);
+    tasks.push({type:"choice", prompt:`Как сказать «${item.ru}»?`, speak:item.word, expected:item.word, options:x.options, correct:x.correct});
+  }
 
-  const listenItem = today[Math.floor(random() * today.length)];
-  const listenAnswer = makeOptions(listenItem.ru, allWords.map(x => x.ru), random);
-  tasks.push({
-    prompt: "Нажми «Прослушать» и выбери перевод",
-    speak: listenItem.word,
-    options: listenAnswer.options,
-    correct: listenAnswer.correct
-  });
+  // 4 задания на произношение.
+  for (const item of today) {
+    tasks.push({type:"speak", prompt:"Произнеси слово вслух", speak:item.word, expected:item.word});
+  }
 
-  const reviewPool = earlier.length ? earlier : today;
-  const review = reviewPool[Math.floor(random() * reviewPool.length)];
-  const reviewAnswer = makeOptions(review.ru, allWords.map(x => x.ru), random);
-  tasks.push({
-    prompt: `Повторение: как переводится “${review.word}”?`,
-    speak: review.word,
-    options: reviewAnswer.options,
-    correct: reviewAnswer.correct
-  });
+  // 4 задания на письменное воспроизведение.
+  for (const item of today) {
+    tasks.push({type:"type", prompt:`Напечатай перевод слова «${item.ru}»`, speak:item.word, expected:item.word});
+  }
+
+  // 4 задания на повторение прошлых слов.
+  const review = earlier.length ? earlier : today;
+  for (let i = 0; i < 4; i++) {
+    const item = review[Math.floor(random() * review.length)];
+    if (level === "B1") {
+      tasks.push({type:"type", prompt:`Повторение: напечатай слово для «${item.ru}»`, speak:item.word, expected:item.word});
+    } else {
+      const x = makeOptions(item.ru, all.map(w => w.ru), random);
+      tasks.push({type:"listen", prompt:"Повторение: прослушай и выбери перевод", speak:item.word, expected:item.word, options:x.options, correct:x.correct});
+    }
+  }
 
   return tasks;
 }
 
-/* Озвучка использует системный голос устройства */
 function speak(text) {
   if (!("speechSynthesis" in window)) {
-    showToast("На этом устройстве озвучка не поддерживается.");
+    toast("Озвучка не поддерживается этим устройством.");
     return;
   }
-
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = LANG[state.language].voice;
-  utterance.rate = 0.9;
+  utterance.lang = LANG[state.lang].voice;
+  utterance.rate = 0.88;
   window.speechSynthesis.speak(utterance);
 }
 
-function showToast(text) {
+function normalize(text) {
+  return String(text || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’']/g, "")
+    .replace(/[^a-z0-9 ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function toast(text) {
   const node = document.createElement("div");
   node.className = "toast";
   node.textContent = text;
@@ -474,7 +457,7 @@ function showToast(text) {
   setTimeout(() => node.remove(), 2600);
 }
 
-function progressData() {
+function getProgress() {
   try {
     return JSON.parse(localStorage.getItem("hh-progress") || "{}");
   } catch {
@@ -482,69 +465,62 @@ function progressData() {
   }
 }
 
-function saveDayScore(language, day, score) {
-  const data = progressData();
-  data[language] ||= {};
-  const old = data[language][day];
-  if (old === undefined || score > old) data[language][day] = score;
-  localStorage.setItem("hh-progress", JSON.stringify(data));
+function saveScore(lang, day, score) {
+  const progress = getProgress();
+  if (!progress[lang]) progress[lang] = {};
+  const old = progress[lang][day];
+  if (old === undefined || score > old) progress[lang][day] = score;
+  localStorage.setItem("hh-progress", JSON.stringify(progress));
 }
 
-function setHeader(text, showBack = true) {
+function header(text, showBack = true) {
   badge.textContent = text;
   backButton.hidden = !showBack;
 }
 
 async function api(path) {
-  const tg = window.Telegram?.WebApp;
-
-  if (!tg?.initData) {
-    throw new Error("Открой приложение кнопкой меню в Telegram.");
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg || !tg.initData) {
+    throw new Error("Открой Mini App кнопкой в Telegram.");
   }
 
   const response = await fetch(WORKER_URL + path, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ initData: tg.initData })
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({initData: tg.initData})
   });
 
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(result.error || "Не удалось связаться с сервером.");
-  }
-  return result;
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Сервер не ответил.");
+  return data;
 }
 
 function renderStart() {
   state.screen = "start";
-  setHeader("старт", false);
-
+  header("старт", false);
   app.innerHTML = `
     <section class="intro">
-      <div class="eyebrow">НАЧНИ С ПРОВЕРКИ УРОВНЯ</div>
-      <h1>30 дней практики<br>по 10 заданий в день.</h1>
-      <p class="muted">Сначала короткий тест. Затем — подходящий план, задания и озвучка.</p>
+      <div class="eyebrow">СНАЧАЛА ПРОВЕРИМ УРОВЕНЬ</div>
+      <h1>30 дней практики<br>по 20 заданий.</h1>
+      <p class="muted">Выбери язык, пройди короткий тест, затем занимайся с озвучкой и заданиями на произношение.</p>
     </section>
-    <div class="language-choice">
+    <div class="stack">
       <button class="language-button" data-action="start-test" data-lang="en">🇬🇧 Проверить английский</button>
       <button class="language-button" data-action="start-test" data-lang="es">🇪🇸 Проверить испанский</button>
-    </div>
-    <button class="secondary" data-action="check-existing">У меня уже есть подписка</button>`;
+    </div>`;
 }
 
-function startTest(language) {
-  state.language = language;
+function startTest(lang) {
+  state.lang = lang;
   state.testIndex = 0;
   state.testScore = 0;
-  state.screen = "test";
   renderTest();
 }
 
 function renderTest() {
-  const test = TESTS[state.language][state.testIndex];
-  const percent = (state.testIndex / TESTS[state.language].length) * 100;
-
-  setHeader(LANG[state.language].flag + " " + LANG[state.language].name);
+  state.screen = "test";
+  const item = TESTS[state.lang][state.testIndex];
+  header(LANG[state.lang].flag + " " + LANG[state.lang].name);
 
   app.innerHTML = `
     <section class="intro">
@@ -552,33 +528,31 @@ function renderTest() {
       <h1>Выбери ответ</h1>
     </section>
     <section class="card">
-      <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
-      <div class="question">${test.q}</div>
+      <div class="progress-track"><div class="progress-fill" style="width:${state.testIndex * 20}%"></div></div>
+      <div class="question">${item.q}</div>
       <div class="options">
-        ${test.a.map((answer, i) =>
-          `<button class="option" data-action="test-answer" data-choice="${i}">${answer}</button>`
-        ).join("")}
+        ${item.a.map((answer, i) => `<button class="option" data-action="test-answer" data-choice="${i}">${answer}</button>`).join("")}
       </div>
       <p id="testFeedback" class="feedback"></p>
-      <button id="nextQuestion" class="primary" data-action="next-question" hidden>Дальше</button>
+      <button class="primary" data-action="next-question" id="nextQuestion" hidden>Дальше</button>
     </section>`;
 }
 
 function answerTest(choice) {
-  const item = TESTS[state.language][state.testIndex];
+  const item = TESTS[state.lang][state.testIndex];
   const buttons = app.querySelectorAll('[data-action="test-answer"]');
   buttons.forEach(button => button.disabled = true);
 
+  const feedback = document.getElementById("testFeedback");
   if (choice === item.c) {
     state.testScore++;
     buttons[choice].classList.add("correct");
-    document.getElementById("testFeedback").textContent = "Верно!";
-    document.getElementById("testFeedback").style.color = "var(--green)";
+    feedback.textContent = "Верно!";
+    feedback.style.color = "var(--green)";
   } else {
     buttons[choice].classList.add("wrong");
     buttons[item.c].classList.add("correct");
-    document.getElementById("testFeedback").textContent = "Продолжаем — следующий вопрос.";
-    document.getElementById("testFeedback").style.color = "var(--muted)";
+    feedback.textContent = "Продолжаем — следующий вопрос.";
   }
 
   document.getElementById("nextQuestion").hidden = false;
@@ -586,26 +560,25 @@ function answerTest(choice) {
 
 async function nextQuestion() {
   state.testIndex++;
-
-  if (state.testIndex < TESTS[state.language].length) {
+  if (state.testIndex < TESTS[state.lang].length) {
     renderTest();
     return;
   }
 
   state.level = state.testScore <= 1 ? "A1" : state.testScore <= 3 ? "A2" : "B1";
+  localStorage.setItem("hh-level-" + state.lang, state.level);
   await renderResult();
 }
 
 async function renderResult() {
-  const names = { A1: "Начальный", A2: "Базовый", B1: "Уверенный базовый" };
   state.screen = "result";
-  setHeader(LANG[state.language].flag + " уровень " + state.level);
+  header(LANG[state.lang].flag + " уровень " + state.level);
 
   app.innerHTML = `
     <section class="intro">
       <div class="eyebrow">ТЕСТ ЗАВЕРШЁН</div>
       <h1>Твой уровень — ${state.level}</h1>
-      <p class="muted">${names[state.level]} · правильных ответов: ${state.testScore} из 5. Оценка предварительная.</p>
+      <p class="muted">Правильных ответов: ${state.testScore} из 5. Уровень определён предварительно.</p>
       <p class="muted">Проверяю подписку…</p>
     </section>`;
 
@@ -620,75 +593,69 @@ async function renderResult() {
 
 function renderPaywall(message = "") {
   state.screen = "paywall";
-  setHeader("подписка");
+  header("подписка");
 
   app.innerHTML = `
     <section class="intro">
-      <div class="eyebrow">УРОВЕНЬ ${state.level} · ПЛАН НА МЕСЯЦ</div>
-      <h1>Открой все 30 дней</h1>
-      <p class="muted">10 заданий в день, практика слов и озвучка.</p>
+      <div class="eyebrow">УРОВЕНЬ ${state.level}</div>
+      <h1>Открой план на месяц</h1>
+      <p class="muted">30 дней обучения, 20 заданий в день, озвучка и практика произношения.</p>
     </section>
     <section class="card">
-      <h2 style="margin-top:0">100 ⭐ в месяц</h2>
-      <p class="muted">Оплата проходит внутри Telegram. Подписка продлевается ежемесячно; автопродление можно отменить в Telegram.</p>
-      <button class="primary" id="buyButton" data-action="buy">Оформить подписку за 100 ⭐</button>
-      <p id="payMessage" class="feedback" aria-live="polite">${message}</p>
-      <button class="secondary" data-action="check-status">Я уже оплатил(а) — проверить</button>
+      <h2 style="margin-top:0">${PRICE_STARS} ⭐ в месяц</h2>
+      <p class="muted">Оплата цифрового доступа проходит через Telegram Stars.</p>
+      <button class="primary" data-action="buy" id="buyButton">Оформить подписку за ${PRICE_STARS} ⭐</button>
+      <p class="feedback" id="payMessage">${message}</p>
+      <button class="secondary" data-action="check-status">Проверить подписку</button>
     </section>`;
 }
 
-async function buySubscription() {
+async function buy() {
   const button = document.getElementById("buyButton");
-  const message = document.getElementById("payMessage");
-  const tg = window.Telegram?.WebApp;
-
-  if (!tg?.initData || typeof tg.openInvoice !== "function") {
-    message.textContent = "Открой приложение кнопкой меню в Telegram.";
-    return;
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Готовим счёт…";
   }
 
-  button.disabled = true;
-  button.textContent = "Готовим счёт…";
-
   try {
-    const invoice = await api("/api/invoice");
-    if (!invoice.url) throw new Error("Сервер не вернул ссылку на счёт.");
+    const result = await api("/api/invoice");
+    const tg = window.Telegram && window.Telegram.WebApp;
 
-    tg.openInvoice(invoice.url, async status => {
+    if (!result.url || !tg || typeof tg.openInvoice !== "function") {
+      throw new Error("Не удалось открыть счёт в Telegram.");
+    }
+
+    tg.openInvoice(result.url, async status => {
       if (status !== "paid") {
-        renderPaywall(status === "cancelled" ? "Оплата отменена." : "Оплата не завершена.");
+        renderPaywall(status === "failed" ? "Telegram сообщил об ошибке оплаты." : "Оплата не завершена.");
         return;
       }
 
-      renderPaywall("Платёж принят. Проверяю доступ…");
+      renderPaywall("Платёж принят, проверяю доступ…");
 
       for (let i = 0; i < 12; i++) {
         await new Promise(resolve => setTimeout(resolve, 1000));
         try {
-          const result = await api("/api/status");
-          if (result.active) {
+          const check = await api("/api/status");
+          if (check.active) {
             renderPlan();
             return;
           }
         } catch {}
       }
 
-      renderPaywall("Платёж принят. Закрой Mini App и открой его снова через Telegram.");
+      renderPaywall("Платёж отмечен Telegram. Закрой и заново открой приложение через бота.");
     });
   } catch (error) {
     renderPaywall(error.message || "Не удалось создать счёт.");
   }
 }
 
-async function checkExistingSubscription() {
-  const language = state.language || "en";
-  state.language = language;
-  state.level = localStorage.getItem("hh-level-" + language) || "A1";
-
+async function checkStatus() {
   try {
-    const status = await api("/api/status");
-    if (status.active) renderPlan();
-    else renderPaywall("Активной подписки пока нет.");
+    const result = await api("/api/status");
+    if (result.active) renderPlan();
+    else renderPaywall("Активная подписка не найдена.");
   } catch (error) {
     renderPaywall(error.message);
   }
@@ -696,124 +663,199 @@ async function checkExistingSubscription() {
 
 function renderPlan() {
   state.screen = "plan";
-  const data = progressData()[state.language] || {};
-  setHeader(LANG[state.language].flag + " план на месяц");
-
-  const days = Array.from({ length: 30 }, (_, index) => {
-    const day = index + 1;
-    const score = data[day];
-    const done = score !== undefined;
-    return `
-      <button class="day-card ${done ? "done" : ""}" data-action="open-day" data-day="${day}">
-        <span class="day-number">${day}</span>
-        <span class="day-meta">${done ? score + "/10" : "10 заданий"}</span>
-      </button>`;
-  }).join("");
+  header(LANG[state.lang].flag + " план · " + state.level);
+  const progress = getProgress()[state.lang] || "";
 
   app.innerHTML = `
     <section class="intro">
       <div class="eyebrow">УРОВЕНЬ ${state.level}</div>
-      <h1>Твой план на 30 дней</h1>
-      <p class="muted">Выбери день. Можно заниматься в своём темпе.</p>
+      <h1>План на 30 дней</h1>
+      <p class="muted">Каждый день — 20 заданий. Выбери день для занятий.</p>
     </section>
-    <div class="day-grid">${days}</div>
-    <button class="secondary" data-action="check-status">Проверить подписку</button>`;
+    <div class="day-grid">
+      ${Array.from({length:30}, (_, i) => {
+        const day = i + 1;
+        const score = progress && progress[day];
+        return `<button class="day-card ${score !== undefined ? "done" : ""}" data-action="open-day" data-day="${day}">
+          <span class="day-number">${day}</span>
+          <span class="day-meta">${score !== undefined ? score + "/20" : "20 заданий"}</span>
+        </button>`;
+      }).join("")}
+    </div>
+    <button class="secondary" data-action="check-status">Обновить статус подписки</button>`;
 }
 
 function renderDay(day) {
   state.day = day;
-  state.words = parseDayWords(state.language, day);
-  state.tasks = makeDailyTasks(state.language, day);
+  state.words = dayWords(state.lang, day);
+  state.tasks = makeTasks(state.lang, day, state.level);
   state.answered = [];
   state.screen = "day";
+  header(LANG[state.lang].flag + " день " + day);
 
-  setHeader(LANG[state.language].flag + " день " + day);
-
-  const wordList = state.words.map((item, i) => `
+  const wordsHtml = state.words.map((item, i) => `
     <li>
       <button class="speak" data-action="speak-word" data-index="${i}">🔊</button>
       <span><strong>${item.word}</strong> — ${item.ru}</span>
     </li>`).join("");
 
-  const tasksHtml = state.tasks.map((task, i) => `
-    <section class="task" id="task-${i}">
+  const tasksHtml = state.tasks.map((task, i) => {
+    if (task.type === "speak") {
+      return `<section class="task" id="task-${i}">
+        <h3>${i + 1}. ${task.prompt}</h3>
+        <p><strong>${task.expected}</strong></p>
+        <button class="speak" data-action="speak-task" data-index="${i}">🔊 Послушать образец</button>
+        <button class="primary" data-action="voice-answer" data-index="${i}">🎙 Произнести</button>
+        <p class="feedback" id="feedback-${i}"></p>
+      </section>`;
+    }
+
+    if (task.type === "type") {
+      return `<section class="task" id="task-${i}">
+        <h3>${i + 1}. ${task.prompt}</h3>
+        <input class="answer-input" id="input-${i}" placeholder="Напечатай ответ" autocomplete="off">
+        <button class="primary" data-action="typed-answer" data-index="${i}">Проверить</button>
+        <p class="feedback" id="feedback-${i}"></p>
+      </section>`;
+    }
+
+    return `<section class="task" id="task-${i}">
       <h3>${i + 1}. ${task.prompt}</h3>
-      <button class="speak" data-action="speak-task" data-index="${i}">🔊 Прослушать</button>
+      ${task.type === "listen" ? `<button class="speak" data-action="speak-task" data-index="${i}">🔊 Прослушать слово</button>` : ""}
       <div class="options">
-        ${task.options.map((option, j) =>
-          `<button class="option" data-action="day-answer" data-task="${i}" data-choice="${j}">${option}</button>`
-        ).join("")}
+        ${task.options.map((option, j) => `<button class="option" data-action="day-answer" data-task="${i}" data-choice="${j}">${option}</button>`).join("")}
       </div>
       <p class="feedback" id="feedback-${i}"></p>
-    </section>`).join("");
+    </section>`;
+  }).join("");
 
   app.innerHTML = `
     <section class="intro">
       <div class="eyebrow">ДЕНЬ ${day} ИЗ 30 · УРОВЕНЬ ${state.level}</div>
-      <h1>Слова и задания</h1>
+      <h1>Слова и практика</h1>
+      <p class="muted">20 заданий: выбор ответа, аудирование, письмо и произношение.</p>
     </section>
-
     <section class="card">
       <h2 style="margin-top:0">Слова дня</h2>
-      <ul class="word-list">${wordList}</ul>
+      <ul class="word-list">${wordsHtml}</ul>
     </section>
-
     <section class="card" style="margin-top:12px">
-      <div class="muted">Ответы: <strong id="answerCount">0 / 10</strong></div>
+      <span class="muted">Ответы: </span><strong id="answerCount">0 / 20</strong>
       <div class="progress-track"><div class="progress-fill" id="dayProgress" style="width:0"></div></div>
     </section>
-
     ${tasksHtml}
     <div id="dayResult"></div>`;
 }
 
-function answerDay(taskIndex, choice) {
-  if (state.answered.some(item => item.task === taskIndex)) return;
+function completeTask(index, correct, text) {
+  if (state.answered.some(item => item.index === index)) return;
 
+  state.answered.push({index, correct});
+  const feedback = document.getElementById("feedback-" + index);
+  if (feedback) {
+    feedback.textContent = text;
+    feedback.style.color = correct ? "var(--green)" : "var(--muted)";
+  }
+
+  document.getElementById("answerCount").textContent =
+    `${state.answered.length} / ${state.tasks.length}`;
+  document.getElementById("dayProgress").style.width =
+    `${state.answered.length / state.tasks.length * 100}%`;
+
+  if (state.answered.length === state.tasks.length) finishDay();
+}
+
+function answerChoice(taskIndex, choice) {
   const task = state.tasks[taskIndex];
   const card = document.getElementById("task-" + taskIndex);
   const buttons = card.querySelectorAll(".option");
-
   buttons.forEach(button => button.disabled = true);
 
   const correct = choice === task.correct;
   buttons[choice].classList.add(correct ? "correct" : "wrong");
   if (!correct) buttons[task.correct].classList.add("correct");
 
-  const feedback = document.getElementById("feedback-" + taskIndex);
-  feedback.textContent = correct ? "Верно! 🎉" : "Правильный ответ подсвечен.";
-  feedback.style.color = correct ? "var(--green)" : "var(--muted)";
+  completeTask(
+    taskIndex,
+    correct,
+    correct ? "Верно! 🎉" : "Правильный вариант подсвечен."
+  );
+}
 
-  state.answered.push({ task: taskIndex, correct });
-  document.getElementById("answerCount").textContent = `${state.answered.length} / 10`;
-  document.getElementById("dayProgress").style.width = `${state.answered.length * 10}%`;
+function answerTyped(index) {
+  const input = document.getElementById("input-" + index);
+  const task = state.tasks[index];
+  if (!input || !task) return;
 
-  if (state.answered.length === 10) finishDay();
+  const correct = normalize(input.value) === normalize(task.expected);
+  input.disabled = true;
+
+  completeTask(
+    index,
+    correct,
+    correct ? "Правильно! 🎉" : `Правильный ответ: ${task.expected}`
+  );
+}
+
+function answerVoice(index) {
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    const feedback = document.getElementById("feedback-" + index);
+    feedback.textContent = "Распознавание речи не поддерживается этим браузером. Можно продолжить другие задания.";
+    return;
+  }
+
+  const task = state.tasks[index];
+  const recognition = new Recognition();
+  recognition.lang = LANG[state.lang].voice;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 3;
+
+  const feedback = document.getElementById("feedback-" + index);
+  feedback.textContent = "Слушаю… Произнеси слово.";
+  feedback.style.color = "var(--muted)";
+
+  recognition.onresult = event => {
+    const alternatives = Array.from(event.results[0])
+      .map(item => item.transcript);
+    const correct = alternatives.some(text =>
+      normalize(text) === normalize(task.expected)
+    );
+
+    completeTask(
+      index,
+      correct,
+      correct
+        ? `Распознано: «${alternatives[0]}» — верно!`
+        : `Не распознано точно. Образец: «${task.expected}».`
+    );
+  };
+
+  recognition.onerror = event => {
+    feedback.textContent = event.error === "not-allowed"
+      ? "Разреши браузеру доступ к микрофону."
+      : "Не удалось распознать речь. Проверь микрофон и попробуй ещё раз.";
+  };
+
+  try {
+    recognition.start();
+  } catch {
+    feedback.textContent = "Не удалось включить микрофон. Попробуй ещё раз.";
+  }
 }
 
 function finishDay() {
   const score = state.answered.filter(item => item.correct).length;
-  saveDayScore(state.language, state.day, score);
+  saveScore(state.lang, state.day, score);
 
   document.getElementById("dayResult").innerHTML = `
     <section class="card" style="margin-top:12px">
       <div class="eyebrow">ДЕНЬ ЗАВЕРШЁН</div>
-      <h1>${score} из 10</h1>
-      <button class="primary" data-action="next-day">
-        ${state.day < 30 ? "Следующий день" : "Вернуться к плану"}
-      </button>
+      <h1>${score} из 20</h1>
+      <button class="primary" data-action="next-day">${state.day < 30 ? "Следующий день" : "Вернуться к плану"}</button>
       <button class="secondary" data-action="open-plan">План на месяц</button>
     </section>`;
-}
-
-async function checkStatus() {
-  try {
-    const result = await api("/api/status");
-    if (result.active) renderPlan();
-    else renderPaywall("Активной подписки пока нет.");
-  } catch (error) {
-    renderPaywall(error.message);
-  }
 }
 
 app.addEventListener("click", event => {
@@ -829,11 +871,9 @@ app.addEventListener("click", event => {
   } else if (action === "next-question") {
     nextQuestion();
   } else if (action === "buy") {
-    buySubscription();
+    buy();
   } else if (action === "check-status") {
     checkStatus();
-  } else if (action === "check-existing") {
-    checkExistingSubscription();
   } else if (action === "open-day") {
     renderDay(Number(button.dataset.day));
   } else if (action === "open-plan") {
@@ -842,10 +882,12 @@ app.addEventListener("click", event => {
     speak(state.words[Number(button.dataset.index)].word);
   } else if (action === "speak-task") {
     speak(state.tasks[Number(button.dataset.index)].speak);
+  } else if (action === "voice-answer") {
+    answerVoice(Number(button.dataset.index));
+  } else if (action === "typed-answer") {
+    answerTyped(Number(button.dataset.index));
   } else if (action === "day-answer") {
-    if (!button.disabled) {
-      answerDay(Number(button.dataset.task), Number(button.dataset.choice));
-    }
+    answerChoice(Number(button.dataset.task), Number(button.dataset.choice));
   } else if (action === "next-day") {
     if (state.day < 30) renderDay(state.day + 1);
     else renderPlan();
@@ -858,7 +900,7 @@ backButton.addEventListener("click", () => {
   else renderStart();
 });
 
-if (window.Telegram?.WebApp) {
+if (window.Telegram && window.Telegram.WebApp) {
   window.Telegram.WebApp.ready();
   window.Telegram.WebApp.expand();
 }
